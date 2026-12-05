@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seanlindsay.xyz/sitemap.xml
+Sitemap: https://seanlindsay.dev/sitemap.xml

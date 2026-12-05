@@ -1,0 +1,186 @@
+(function () {
+  "use strict";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function $(id) { return document.getElementById(id); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduced.matches ? 0 : ms); }); }
+
+  /* Footer: Philadelphia local time and build hash (decision 16). */
+  var clock = $("clock");
+  var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  function tick() { clock.textContent = fmt.format(new Date()); }
+  tick(); setInterval(tick, 15000);
+  // ponytail: reads the deployed commit from GitHub at runtime instead of a build step;
+  // swap for an injected hash if the site ever gets a build pipeline.
+  fetch("https://api.github.com/repos/SeanL128/portfolio/commits/main")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (c) {
+      if (!c || !c.sha) return;
+      var a = document.createElement("a");
+      a.href = c.html_url; a.textContent = "Build " + c.sha.slice(0, 7);
+      $("build").appendChild(a);
+    }).catch(function () {});
+
+  /* Pipeline (decisions 7, 15): scripted, verify fails once then passes. */
+  var STEPS = [
+    ["spec", "Spec", "Writing down what done looks like.", "", 2400],
+    ["plan", "Plan", "Breaking it into 3 steps and picking the files to change.", "", 3000],
+    ["build", "Build", "Writing the change.", "", 2800],
+    ["verify", "Verify", "2 tests failed. Sending it back to Build.", "fail", 3000],
+    ["build", "Build", "Writing the change.", "", 2400],
+    ["verify", "Verify", "All checks passed.", "pass", 2400],
+    ["pr", "PR", "Opened a pull request with the change and what was checked.", "pass", 0]
+  ];
+  var stageEls = {};
+  [].forEach.call($("stages").children, function (li) { stageEls[li.dataset.s] = li; });
+  var order = ["spec", "plan", "build", "verify", "pr"];
+  var log = $("log"), input = $("pipe-in"), btn = $("pipe-btn"), run = 0;
+
+  function line(labelText, text, cls) {
+    var li = document.createElement("li");
+    if (labelText) { var b = document.createElement("b"); b.textContent = labelText; li.appendChild(b); }
+    else li.className = "title";
+    var s = document.createElement("span");
+    if (cls) s.className = cls;
+    s.textContent = text;
+    li.appendChild(s);
+    log.appendChild(li);
+  }
+
+  $("pipe-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var id = ++run; // a new run cancels the one in progress
+    var spec = input.value.trim() || input.placeholder;
+    log.replaceChildren();
+    order.forEach(function (s) { stageEls[s].className = ""; });
+    line("", "“" + spec + "”");
+    for (var i = 0; i < STEPS.length; i++) {
+      var st = STEPS[i], at = order.indexOf(st[0]);
+      order.forEach(function (s, j) {
+        stageEls[s].className = j < at ? "done" : j === at ? (st[3] === "fail" ? "fail" : "on") : "";
+      });
+      line(st[1], st[2], st[3]);
+      await wait(st[4]);
+      if (id !== run) return;
+    }
+    btn.textContent = "Run again";
+  });
+
+  /* Hover previews (decisions 30–33): desktop only, keyboard focus too. */
+  var canHover = matchMedia("(hover: hover)");
+  var pv = $("preview"), timers = [], current = null;
+  var C = "var(--red)", G = "var(--blue)";
+
+  function every(fn, ms) { timers.push(setInterval(fn, ms)); }
+  function clear() { timers.forEach(clearInterval); timers = []; }
+
+  var demos = {
+    alloyd: function () {
+      pv.className = "preview";
+      pv.innerHTML = // xss-ok: static template, no visitor input
+        '<div class="pv-cap">alloyd · one workload, two subscriptions</div>' +
+        '<div class="lane"></div>' +
+        '<div class="meter"><span>Claude</span><div class="track"><div class="fill" style="background:' + C + '"></div></div><span class="pv-cap">0%</span></div>' +
+        '<div class="meter"><span>ChatGPT</span><div class="track"><div class="fill" style="background:' + G + '"></div></div><span class="pv-cap">0%</span></div>' +
+        '<div class="pv-cap" style="margin-top:.6rem">Routing to Claude</div>';
+      var fills = pv.querySelectorAll(".fill"), pcts = pv.querySelectorAll(".meter .pv-cap");
+      var cap = pv.lastChild, lane = pv.querySelector(".lane"), c = 0, g = 0;
+      function draw(note) {
+        fills[0].style.width = c + "%"; fills[1].style.width = g + "%";
+        pcts[0].textContent = c + "%"; pcts[1].textContent = g + "%"; cap.textContent = note;
+      }
+      if (reduced.matches) { c = 88; g = 36; draw("Claude near its limit, routing to ChatGPT"); return; }
+      every(function () {
+        if (c >= 88 && g >= 88) { c = 0; g = 0; draw("Limits reset, back to Claude"); return; }
+        var toC = c < 88;
+        var chip = document.createElement("span");
+        chip.className = "chip"; chip.style.background = toC ? C : G;
+        lane.appendChild(chip);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { chip.style.transform = "translateX(260px)"; }); });
+        setTimeout(function () { chip.style.opacity = 0; setTimeout(function () { chip.remove(); }, 250); }, 700);
+        if (toC) c = Math.min(88, c + 11); else g = Math.min(88, g + 13);
+        draw(toC ? "Routing to Claude" : "Claude near its limit, routing to ChatGPT");
+      }, 800);
+    },
+
+    nightcrew: function () {
+      pv.className = "preview";
+      var checks = ["Test re-run", "Tamper check", "Evidence judge"]; // nightcrew's real gate (README)
+      pv.innerHTML = '<div class="pv-cap">nightcrew · Add dark mode toggle</div><div style="margin-top:.45rem">' + // xss-ok: static
+        checks.map(function (n) { return '<div class="ck"><span>' + n + '</span><span class="pv-cap">waiting</span></div>'; }).join("") +
+        '</div><span class="lock">Open pull request · locked</span>';
+      var st = pv.querySelectorAll(".ck .pv-cap"), lock = pv.querySelector(".lock");
+      function set(i, txt, color) { st[i].textContent = txt; st[i].style.color = color || ""; }
+      function done() {
+        for (var i = 0; i < 3; i++) set(i, "passed", "var(--ink)");
+        lock.className = "lock open"; lock.textContent = "Pull request opened";
+      }
+      function reset() {
+        for (var i = 0; i < 3; i++) set(i, "waiting");
+        lock.className = "lock"; lock.textContent = "Open pull request · locked";
+      }
+      if (reduced.matches) { done(); return; }
+      var n = 0;
+      every(function () {
+        n++;
+        if (n === 1) set(0, "2 failed", "var(--amber)");
+        if (n === 2) set(0, "fixing");
+        if (n === 3) set(0, "passed", "var(--ink)");
+        if (n === 4) set(1, "passed", "var(--ink)");
+        if (n === 5) done();
+        if (n === 8) { n = 0; reset(); }
+      }, 900);
+    },
+
+    sculpty: function () {
+      pv.className = "preview app";
+      pv.innerHTML = // xss-ok: static template, sample values (decision 32)
+        '<div class="pv-cap" data-k="ev">Sculpty · logging a set</div>' +
+        '<div class="scard"><div class="row2"><span class="hd">WORKOUTS</span><span class="pv-cap" data-k="wp">50%</span></div><div>Push Day</div><div class="track"><div class="fill" data-k="wf" style="width:50%"></div></div></div>' +
+        '<div class="scard"><div class="row2"><span class="hd">CALORIES</span><span class="pv-cap">target 2,100</span></div><div><span data-k="cal">1,760</span> cal · <span data-k="pro" style="color:#6aa1ff">140g protein</span></div><div class="track"><div class="fill" data-k="cf" style="width:84%"></div></div></div>' +
+        '<div class="scard row2"><span class="hd">MEASUREMENTS</span><span data-k="wt">Weight 180.0 lbs</span></div>';
+      var k = {};
+      [].forEach.call(pv.querySelectorAll("[data-k]"), function (el) { k[el.dataset.k] = el; });
+      function set(o) { for (var key in o) { if (key === "wf" || key === "cf") k[key].style.width = o[key]; else k[key].textContent = o[key]; } }
+      var frames = [
+        { wf: "67%", wp: "67%", ev: "Sculpty · logged a set, 8 × 135 lbs" },
+        { wf: "83%", wp: "83%" },
+        { cal: "2,080", pro: "170g protein", cf: "99%", ev: "Sculpty · logged a protein shake" },
+        { wt: "Weight 179.6 lbs", ev: "Sculpty · logged a weigh-in" },
+        {},
+        { wf: "50%", wp: "50%", cal: "1,760", pro: "140g protein", cf: "84%", wt: "Weight 180.0 lbs", ev: "Sculpty · logging a set" }
+      ];
+      if (reduced.matches) { frames.slice(0, 4).forEach(set); return; }
+      var i = 0;
+      every(function () { set(frames[i++ % frames.length]); }, 1100);
+    }
+  };
+
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = pv.offsetWidth, h = pv.offsetHeight, m = 12;
+    var x = Math.min(Math.max(m, r.left), innerWidth - w - m);
+    var y = r.bottom + 10 + h < innerHeight ? r.bottom + 10 : r.top - h - 10;
+    pv.style.left = x + "px"; pv.style.top = Math.max(m, y) + "px";
+  }
+  function show(a) {
+    if (!canHover.matches || current === a) return;
+    hide();
+    current = a;
+    demos[a.dataset.preview]();
+    pv.hidden = false;
+    place(a);
+    requestAnimationFrame(function () { pv.classList.add("open"); });
+  }
+  function hide() {
+    if (!current) return;
+    current = null; clear();
+    pv.classList.remove("open"); pv.hidden = true; pv.replaceChildren();
+  }
+  [].forEach.call(document.querySelectorAll(".pv"), function (a) {
+    a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(a); });
+    a.addEventListener("pointerleave", hide);
+    a.addEventListener("focus", function () { show(a); });
+    a.addEventListener("blur", hide);
+  });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  addEventListener("scroll", hide, { passive: true });
+})();
