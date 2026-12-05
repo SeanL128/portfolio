@@ -1,83 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Blueprint Forge — blueprint-driven builds for Claude Code · Sean Lindsay</title>
 <meta name="description" content="A Claude Code plugin for using the most powerful frontier models while you still have them: batch-create blueprints once, then let cheaper models build them cold months from now." />
-<style>
-  :root {
-    --bg: #0d0d0c;
-    --text: #e8e6e1;
-    --muted: #7a7873;
-    --hair: #2a2926;
-    --bright: #ffffff;
-    --accent: #8a8f86; /* single muted control — never add a second accent */
-    --space: clamp(2.25rem, 6vh, 4.5rem);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    padding: var(--space) clamp(2rem, 8vw, 7rem);
-  }
-  main { width: 100%; max-width: 720px; margin: 0 auto; }
-
-  /* Entrance: whole page rises once, skipped under reduced-motion. Garnish, never a gate. */
-  .fade { opacity: 0; transform: translateY(6px); animation: rise .5s ease forwards; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; animation: none; } }
-
-  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: .82rem; letter-spacing: .04em; margin-bottom: var(--space); transition: color .15s ease; }
-  .back:hover, .back:focus-visible { color: var(--bright); }
-  .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .back .arrow { color: var(--accent); }
-
-  .name { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 500; letter-spacing: -0.02em; color: var(--bright); margin: 0; }
-  .ident { color: var(--muted); margin: .5rem 0 0; font-size: 1rem; }
-  .lede { margin: 1.1rem 0 0; max-width: 52ch; color: var(--text); font-size: 1.02rem; }
-  .status-line { margin: 1.1rem 0 0; font-size: .82rem; letter-spacing: .04em; color: var(--muted); }
-  .status-line .status { color: var(--accent); }
-
-  section { margin-top: var(--space); }
-  .label { font-size: .72rem; text-transform: lowercase; letter-spacing: .18em; color: var(--accent); margin: 0 0 1.1rem; font-weight: 500; }
-
-  p { margin: 0 0 1rem; max-width: 60ch; }
-  p:last-child { margin-bottom: 0; }
-  a.inline { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color .15s ease, color .15s ease; }
-  a.inline:hover, a.inline:focus-visible { color: var(--bright); border-color: var(--accent); }
-  a.inline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  strong { color: var(--bright); font-weight: 500; }
-
-  /* Rows — the portfolio's list grammar, reused for skills / roles / roadmap. NOT cards. */
-  .rows { margin: 0; padding: 0; list-style: none; }
-  .rows li { display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--hair); }
-  .rows li:last-child { border-bottom: 1px solid var(--hair); }
-  .rows .main { flex: 1; min-width: 0; }
-  .rows .title { color: var(--bright); font-weight: 400; }
-  .rows .desc { color: var(--muted); font-size: .95rem; margin-top: .15rem; display: block; }
-  .rows .meta { color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: lowercase; white-space: nowrap; padding-top: .1rem; }
-  .rows .meta.done { color: var(--accent); }
-
-  code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .86em; color: var(--text); }
-  pre { margin: 0 0 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--hair); overflow-x: auto; background: transparent; } /* hairline rule, no radius, transparent — the one sanctioned box */
-  pre code { font-size: .82rem; line-height: 1.7; color: var(--text); }
-  pre .c { color: var(--muted); }
-
-  footer { margin-top: var(--space); padding-top: 1.1rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--muted); text-decoration: none; transition: color .15s ease; }
-  footer a:hover, footer a:focus-visible { color: var(--bright); }
-</style>
+<meta name="color-scheme" content="dark light" />
+<script>
+  // Theme before first paint: saved choice, else dark (spec decision 4).
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" />
+<link rel="stylesheet" href="/docs.css" />
 </head>
 <body>
-<main class="fade">
-  <a class="back" href="https://seanlindsay.xyz"><span class="arrow" aria-hidden="true">←</span> Sean Lindsay</a>
+<main>
+  <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> Sean Lindsay</a>
 
   <header>
     <h1 class="name">Blueprint Forge</h1>
@@ -87,14 +27,14 @@
   </header>
 
   <section aria-labelledby="why-label">
-    <h2 class="label" id="why-label">Why it exists</h2>
+    <h2 id="why-label">Why it exists</h2>
     <p>After the US Government blocked users from using Fable 5 for almost three weeks, it showed that you can't assume that the high-tier model you have today will be there a week from now when you want to actually build the thing you have planned. This suite helps alleviate that problem by allowing you to batch-create blueprints once that are descriptive enough for cheaper models to follow months from now to create a result that is just about as good as if the high-tier model wrote it. The blueprinting process also accounts for the run order so that every blueprint is building off of what will exist when it is reached rather than simply what exists when it is created.</p>
     <p>The interview is the other half. Every autonomous run eventually hits an ambiguous spec and resolves it with a coin flip, and in my blind benchmarks across 20+ graded runs, the hard interview stop caught every planted ambiguity in 8/8 runs while plain sessions asked zero questions and advisory gates self-waived under autonomous dispatch in 5/5.</p>
     <p>There are, however, two caveats that are important to understand before using this. First, making any pivot in the project and its end state will likely invalidate any unused blueprints, so it is important that before blueprinting, you decide on a direction that you are 100% certain of, or you only blueprint up to a point that you are 100% certain of, else you risk wasting premium tokens on blueprints that may be invalidated. Second, this process is costlier and does not always ensure equal quality when compared to just using the high-tier model, though it can get close. That cost can be spread out across multiple sessions and even multiple subscriptions; I personally have the builder agents set to be GPT&nbsp;5.6 models that run through headless Codex sessions.</p>
   </section>
 
   <section aria-labelledby="start-label">
-    <h2 class="label" id="start-label">Quick start</h2>
+    <h2 id="start-label">Quick start</h2>
     <pre><code><span class="c"># in Claude Code — the repo is the plugin and its own marketplace</span>
 /plugin marketplace add SeanL128/blueprint-forge
 /plugin install blueprint-forge@blueprint-forge</code></pre>
@@ -125,7 +65,7 @@
   </section>
 
   <section aria-labelledby="config-label">
-    <h2 class="label" id="config-label">Configuration</h2>
+    <h2 id="config-label">Configuration</h2>
     <p>Blueprints name <strong>roles</strong>, never model IDs, and <code>blueprints/MODELS.md</code> maps each role to a model for the harness in play. The default is an all-Claude split, and an optional per-role dispatch command column can send builds to another harness entirely. The split I run daily keeps blueprinting and review on Claude while GPT-5.6 builders run through headless Codex sessions, since building burns most of the tokens and a separate $20 ChatGPT subscription absorbs them; the worked map lives in the repo's <a class="inline" href="https://github.com/SeanL128/blueprint-forge/blob/main/docs/USAGE.md">usage doc</a>.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">blueprinter</span><span class="desc">grounds, interviews, writes and approves blueprints; the judgment layer</span></span><span class="meta">premium</span></li>
@@ -136,13 +76,13 @@
   </section>
 
   <section aria-labelledby="how-label">
-    <h2 class="label" id="how-label">How it works</h2>
+    <h2 id="how-label">How it works</h2>
     <p>A blueprint is a self-contained markdown file written for a builder that starts cold, works alone, and cannot ask questions, so if a fact isn't in the file or the repo, it doesn't exist for the builder. Each carries its builder role, grounding references, dependencies, starting state, a definition-of-done checklist, and reviewer notes. The ledger tracks a closed status vocabulary, and an item is only checked off once review passes, which makes the whole plan resumable across sessions, days, or models.</p>
     <p>Every skill was built test-first against blind baseline runs, watching what context-free agents do wrong without the skill and then gating exactly that, and the suite was benchmarked across 20+ graded runs on toy and ~350-file repos before release.</p>
   </section>
 
   <section aria-labelledby="status-label">
-    <h2 class="label" id="status-label">Status &amp; roadmap</h2>
+    <h2 id="status-label">Status &amp; roadmap</h2>
     <p>Blueprint Forge is released and is the process I use daily for my own projects, but there are more updates that are planned for the future.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">Oneshot and split paths, benchmarked blind before release</span></span><span class="meta done">Done</span></li>
@@ -152,15 +92,17 @@
   </section>
 
   <section aria-labelledby="notes-label">
-    <h2 class="label" id="notes-label">What I learned / what broke</h2>
+    <h2 id="notes-label">What I learned / what broke</h2>
     <p>Advisory process gates don't survive autonomy. Every suite I tested that <em>recommends</em> asking questions waived its own gate the moment it ran headless, five out of five, and only a hard stop-and-wait held. Building that took writing skills test-first against blind baseline runs rather than writing rules and hoping.</p>
     <p>Blind graders penalize negotiated answers. The resolution the user actually chose in an interview can grade <em>worse</em> than the guess a judge would have made, so the suite's value shows up in variance, not means, which changed how I position it: insurance, not a quality upgrade.</p>
     <p>The economics only work with routing. Pinned to one premium model, the pipeline costs 3 to 4 times a plain session, and arbitraging build tokens to cheaper builders cut the premium to about 1.5 times.</p>
   </section>
 
   <footer>
-    Built by Sean Lindsay · <a href="https://seanlindsay.xyz">seanlindsay.xyz</a> · <a href="https://github.com/SeanL128/blueprint-forge">Repo</a> · MIT
+    <span>Built by Sean Lindsay · <a href="/">seanlindsay.dev</a> · <a href="https://github.com/SeanL128/blueprint-forge">Repo</a> · MIT</span>
+    <button type="button" id="theme" class="theme">Light mode</button>
   </footer>
 </main>
+<script src="/theme.js" defer></script>
 </body>
 </html>

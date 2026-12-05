@@ -7,7 +7,7 @@ Product context (users, purpose, principles) lives in `PRODUCT.md`. This file co
 - One page, one centered column (`--col: 38rem`, 1.5rem side padding). Order: bio → selected work → pipeline → Education and Leadership → footer.
 - The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Nothing animated sits above the fold.
 - Project entries are full-width link rows divided by hairlines: title with an arrow, a one-line description, then meta. No cards.
-- Doc pages (`/alloyd`, `/nightcrew`, `/deslop`, `/shush`, `/blueprint-forge`) are separate and carry their own inline styles. They don't load `styles.css`.
+- Doc pages (`/alloyd`, `/nightcrew`, `/deslop`, `/shush`, `/blueprint-forge`) are separate. They share `docs.css`, whose tokens mirror `styles.css`, and the theme toggle in `theme.js`. They use the same h2 as the home page and link back with relative URLs. The repo-launch skill's `doc-page-template.html` produces new ones in this format.
 
 ## Type
 

@@ -1,0 +1,105 @@
+/* Doc pages (/alloyd, /nightcrew, …). Tokens mirror styles.css :root and [data-theme="light"]; keep them in sync. */
+:root {
+  --bg: oklch(0.17 0.006 260);
+  --ink: oklch(0.94 0.005 260);
+  --soft: oklch(0.76 0.01 260);
+  --hair: oklch(0.29 0.008 260);
+  --raise: oklch(0.21 0.007 260);
+  --red: oklch(0.66 0.2 15);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --col: 38rem;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: oklch(0.985 0.002 260);
+  --ink: oklch(0.21 0.01 260);
+  --soft: oklch(0.45 0.012 260);
+  --hair: oklch(0.89 0.006 260);
+  --raise: oklch(0.955 0.004 260);
+  --red: oklch(0.52 0.2 15);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+main { max-width: var(--col); margin: 0 auto; padding: clamp(2.5rem, 8vh, 5rem) 1.5rem 3rem; }
+
+a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 3px; }
+
+.back { display: inline-block; margin-bottom: clamp(2rem, 6vh, 3.5rem); font-size: 1rem; font-weight: 550; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.arrow { display: inline-block; transition: transform .25s var(--ease); }
+.back:hover .arrow { transform: translateX(-3px); }
+
+/* Header */
+.name {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-weight: 750;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: .95;
+}
+.ident { margin: .75rem 0 0; color: var(--soft); font-size: 1rem; font-weight: 550; }
+.lede { margin: 1.25rem 0 0; font-size: 1.3rem; line-height: 1.5; font-weight: 450; letter-spacing: -0.01em; text-wrap: pretty; }
+.status-line { margin: 1rem 0 0; color: var(--soft); font-size: .95rem; }
+.status { color: var(--ink); }
+
+/* Sections: same h2 as the home page */
+section { margin-top: clamp(3rem, 9vh, 4.5rem); }
+h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+p { margin: 0 0 1.1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 650; }
+
+/* Rows: config keys, commands, roadmap. Hairline-divided, never cards. */
+.rows { list-style: none; margin: 0 0 1.1rem; padding: 0; }
+.rows li { display: flex; align-items: baseline; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--hair); }
+.rows li:last-child { border-bottom: 1px solid var(--hair); }
+.rows .main { flex: 1; min-width: 0; }
+.rows .title { font-weight: 600; }
+.rows .desc { display: block; margin-top: .15rem; color: var(--soft); font-size: 1rem; text-wrap: pretty; }
+.rows .meta { color: var(--soft); font-size: .9rem; white-space: nowrap; }
+.rows .meta.done { color: var(--ink); font-weight: 600; }
+
+/* Code: system monospace is the one exception to Bricolage-only. */
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85em; overflow-wrap: anywhere; }
+pre { margin: 0 0 1.1rem; padding: 1rem 1.15rem; background: var(--raise); border: 1px solid var(--hair); border-radius: 8px; overflow-x: auto; }
+pre code { font-size: .85rem; line-height: 1.7; overflow-wrap: normal; }
+pre .c { color: var(--soft); }
+
+/* Footer: same toggle as the home page */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: clamp(3.5rem, 10vh, 5.5rem); padding-top: 1.25rem; border-top: 1px solid var(--hair); color: var(--soft); font-size: .95rem; }
+footer a { color: var(--soft); }
+.theme { margin-left: auto; font: inherit; font-size: .95rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--hair); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; }
+.theme:hover { border-color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.0625rem; }
+  .lede { font-size: 1.15rem; }
+  .rows li { flex-wrap: wrap; gap: .25rem 1rem; }
+}

@@ -1,81 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nightcrew — a spec-to-PR build agent where no PR ships unverified · Sean Lindsay</title>
 <meta name="description" content="An autonomous overnight build agent that hard-blocks every pull request behind a verification gate: an independent test re-run, a tamper check, and a cross-family evidence judge." />
-<style>
-  :root {
-    --bg: #0d0d0c;
-    --text: #e8e6e1;
-    --muted: #7a7873;
-    --hair: #2a2926;
-    --bright: #ffffff;
-    --accent: #8a8f86; /* single muted control — never add a second accent */
-    --space: clamp(2.25rem, 6vh, 4.5rem);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    padding: var(--space) clamp(2rem, 8vw, 7rem);
-  }
-  main { width: 100%; max-width: 720px; margin: 0 auto; }
-
-  .fade { opacity: 0; transform: translateY(6px); animation: rise .5s ease forwards; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; animation: none; } }
-
-  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: .82rem; letter-spacing: .04em; margin-bottom: var(--space); transition: color .15s ease; }
-  .back:hover, .back:focus-visible { color: var(--bright); }
-  .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .back .arrow { color: var(--accent); }
-
-  .name { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 500; letter-spacing: -0.02em; color: var(--bright); margin: 0; }
-  .ident { color: var(--muted); margin: .5rem 0 0; font-size: 1rem; }
-  .lede { margin: 1.1rem 0 0; max-width: 52ch; color: var(--text); font-size: 1.02rem; }
-  .status-line { margin: 1.1rem 0 0; font-size: .82rem; letter-spacing: .04em; color: var(--muted); }
-  .status-line .status { color: var(--accent); }
-
-  section { margin-top: var(--space); }
-  .label { font-size: .72rem; text-transform: lowercase; letter-spacing: .18em; color: var(--accent); margin: 0 0 1.1rem; font-weight: 500; }
-
-  p { margin: 0 0 1rem; max-width: 60ch; }
-  p:last-child { margin-bottom: 0; }
-  a.inline { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color .15s ease, color .15s ease; }
-  a.inline:hover, a.inline:focus-visible { color: var(--bright); border-color: var(--accent); }
-  a.inline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  strong { color: var(--bright); font-weight: 500; }
-
-  .rows { margin: 0; padding: 0; list-style: none; }
-  .rows li { display: flex; align-items: baseline; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--hair); }
-  .rows li:last-child { border-bottom: 1px solid var(--hair); }
-  .rows .main { flex: 1; min-width: 0; }
-  .rows .title { color: var(--bright); font-weight: 400; }
-  .rows .desc { color: var(--muted); font-size: .95rem; margin-top: .15rem; display: block; }
-  .rows .meta { color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: lowercase; white-space: nowrap; padding-top: .1rem; }
-  .rows .meta.done { color: var(--accent); }
-
-  code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .86em; color: var(--text); }
-  pre { margin: 0 0 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--hair); overflow-x: auto; background: transparent; }
-  pre code { font-size: .82rem; line-height: 1.7; color: var(--text); }
-  pre .c { color: var(--muted); }
-
-  footer { margin-top: var(--space); padding-top: 1.1rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--muted); text-decoration: none; transition: color .15s ease; }
-  footer a:hover, footer a:focus-visible { color: var(--bright); }
-</style>
+<meta name="color-scheme" content="dark light" />
+<script>
+  // Theme before first paint: saved choice, else dark (spec decision 4).
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" />
+<link rel="stylesheet" href="/docs.css" />
 </head>
 <body>
-<main class="fade">
-  <a class="back" href="https://seanlindsay.xyz"><span class="arrow" aria-hidden="true">←</span> Sean Lindsay</a>
+<main>
+  <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> Sean Lindsay</a>
 
   <header>
     <h1 class="name">Nightcrew</h1>
@@ -85,13 +27,13 @@
   </header>
 
   <section aria-labelledby="why-label">
-    <h2 class="label" id="why-label">Why it exists</h2>
+    <h2 id="why-label">Why it exists</h2>
     <p>I built Nightcrew because I wanted an agent that could build from my backlogs overnight without me having to trust its word that the work is done. Coding agents are happy to open a pull request and declare success, and I found that checking those claims by hand costs almost as much as writing the code myself. Nightcrew inverts that: the pull request that lands in front of me in the morning carries its own proof, a table that maps every acceptance criterion to concrete evidence in the diff, backed by an independent re-run of the tests.</p>
     <p>It is deliberately opinionated. This is how I run it; fork it and make it yours.</p>
   </section>
 
   <section aria-labelledby="start-label">
-    <h2 class="label" id="start-label">Quick start</h2>
+    <h2 id="start-label">Quick start</h2>
     <pre><code><span class="c"># clone and install</span>
 git clone https://github.com/SeanL128/nightcrew && cd nightcrew && uv sync
 <span class="c"># enroll a repo (runs its tests live, refuses repos where they fail)</span>
@@ -102,7 +44,7 @@ uv run nightcrew run</code></pre>
   </section>
 
   <section aria-labelledby="config-label">
-    <h2 class="label" id="config-label">Configuration</h2>
+    <h2 id="config-label">Configuration</h2>
     <p>Two files. Each enrolled repo carries a <code>nightcrew.yaml</code> holding its test command and spec items, and one <code>fleet.json</code> describes the repos, the dispatch roles, and the spending caps.</p>
     <ul class="rows">
       <li>
@@ -137,7 +79,7 @@ uv run nightcrew run</code></pre>
   </section>
 
   <section aria-labelledby="usage-label">
-    <h2 class="label" id="usage-label">Usage</h2>
+    <h2 id="usage-label">Usage</h2>
     <ul class="rows">
       <li>
         <span class="main">
@@ -168,14 +110,14 @@ uv run nightcrew run</code></pre>
   </section>
 
   <section aria-labelledby="how-label">
-    <h2 class="label" id="how-label">How it works</h2>
+    <h2 id="how-label">How it works</h2>
     <p>A run is a chain of small, inspectable stages rather than one prompted black box. The picker takes the first ready item from the spec, skipping anything underspecified, blocked by dependencies, or already covered by an open PR. The planner turns the item into a self-contained brief. The builder dispatches that brief to a configured backend inside a dedicated git worktree on branch <code>nightcrew/&lt;item&gt;</code>, with off-limits paths enforced on the staged diff.</p>
     <p>Then the gate, which is the whole point. First the deterministic half: the tests are re-run independently in the worktree, because the builder's claim that they pass is not evidence, and a tamper check blocks any diff that removes or weakens tests. Only then does the evidence judge run, a model from a different family than the builder, which must map each acceptance criterion to concrete evidence in the diff and test output. Any unaddressed criterion blocks the PR. A blocked build gets exactly one fix dispatch and one re-gate before Nightcrew gives up and logs why.</p>
     <p>A passing gate commits the worktree, pushes the branch, and opens a pull request whose body is the criterion-to-evidence table with the run's cost. Merging is always left to a human. On disk a run touches only a SQLite build log (<code>nightcrew.db</code> by default), temporary <code>nightcrew-wt-*</code> worktrees that are removed when each item completes, and the fleet file during enrollment; there is no installer, so uninstalling means deleting the clone and the log.</p>
   </section>
 
   <section aria-labelledby="status-label">
-    <h2 class="label" id="status-label">Status &amp; roadmap</h2>
+    <h2 id="status-label">Status &amp; roadmap</h2>
     <p>Nightcrew runs nightly on my own repos and has shipped real gated PRs; the public packaging is the current work.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">Full pipeline: pick → plan → build → gate → fix → PR</span></span><span class="meta done">Done</span></li>
@@ -188,8 +130,10 @@ uv run nightcrew run</code></pre>
   </section>
 
   <footer>
-    Built by Sean Lindsay · <a href="https://seanlindsay.xyz">seanlindsay.xyz</a> · <a href="https://github.com/SeanL128/nightcrew">Repo</a> · MIT
+    <span>Built by Sean Lindsay · <a href="/">seanlindsay.dev</a> · <a href="https://github.com/SeanL128/nightcrew">Repo</a> · MIT</span>
+    <button type="button" id="theme" class="theme">Light mode</button>
   </footer>
 </main>
+<script src="/theme.js" defer></script>
 </body>
 </html>

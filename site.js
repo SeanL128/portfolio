@@ -1,19 +1,8 @@
 (function () {
   "use strict";
-  var root = document.documentElement;
   var reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function $(id) { return document.getElementById(id); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduced.matches ? 0 : ms); }); }
-
-  /* Theme toggle (decision 4): dark default, choice remembered. */
-  var themeBtn = $("theme");
-  function label() { themeBtn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
-  label();
-  themeBtn.addEventListener("click", function () {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    label();
-  });
 
   /* Footer: Philadelphia local time and build hash (decision 16). */
   var clock = $("clock");
