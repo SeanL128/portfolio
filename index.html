@@ -1,136 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sean Lindsay — CS @ Penn SEAS '30 · AI Systems · iOS Developer</title>
-<meta name="description" content="Mostly self-taught developer and incoming CS student at the University of Pennsylvania (SEAS '30). Shipped Sculpty, a fitness-tracking iOS app, to the App Store before starting college." />
-<link rel="canonical" href="https://seanlindsay.xyz/" />
-<meta property="og:title" content="Sean Lindsay — CS @ Penn SEAS '30 · AI Systems · iOS Developer" />
-<meta property="og:description" content="Developer and incoming CS student at Penn (SEAS '30), building AI-driven products and the systems behind them." />
-<meta property="og:url" content="https://seanlindsay.xyz/" />
+<title>Sean Lindsay</title>
+<meta name="description" content="Sean Lindsay is a first-year computer science student at Penn (SEAS) who builds tools for AI coding agents. Looking for a summer 2027 internship in developer tools or agent infrastructure." />
+<link rel="canonical" href="https://seanlindsay.dev/" />
+<meta property="og:title" content="Sean Lindsay" />
+<meta property="og:description" content="First-year CS student at Penn (SEAS) building tools for AI coding agents." />
+<meta property="og:url" content="https://seanlindsay.dev/" />
 <meta property="og:type" content="profile" />
+<meta name="color-scheme" content="dark light" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Sean Lindsay",
-  "url": "https://seanlindsay.xyz/",
-  "description": "Sean Lindsay is a mostly self-taught developer and incoming Computer Science student at the University of Pennsylvania (SEAS, Class of 2030). A first-generation college student, he builds across the stack — Swift and iOS, full-stack web, and multi-agent AI systems running on his own self-hosted infrastructure. He designed, built, and shipped Sculpty, a fitness-tracking app, to the App Store before starting college. His focus now is AI product engineering: turning models and agents into products people actually use.",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "University of Pennsylvania"
-  },
-  "knowsAbout": ["iOS development", "Swift", "SwiftUI", "AI systems", "Python", "JavaScript", "TypeScript", "full-stack web development", "self-hosted infrastructure"],
-  "sameAs": [
-    "https://github.com/SeanL128",
-    "https://www.linkedin.com/in/sean-a-lindsay/"
-  ]
+  "url": "https://seanlindsay.dev/",
+  "email": "mailto:sean@seanlindsay.dev",
+  "description": "First-year computer science student at the University of Pennsylvania (SEAS) who builds tools for AI coding agents.",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Pennsylvania" },
+  "sameAs": ["https://github.com/SeanL128", "https://www.linkedin.com/in/sean-a-lindsay/"]
 }
 </script>
-<link rel="stylesheet" href="styles.css" />
 <script>
-  // Decide before first paint whether the build animation runs.
-  (function () {
-    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var seen = false;
-    try { seen = sessionStorage.getItem("built") === "1"; } catch (e) {}
-    if (!reduced && !seen) document.documentElement.classList.add("building");
-  })();
+  // Theme before first paint: saved choice, else dark (spec decision 4).
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 <main>
-  <div class="col-left">
-    <header data-build>
-      <h1 class="name">Sean Lindsay</h1>
-      <p class="ident">CS @ Penn SEAS '30 · AI Systems · iOS Developer</p>
-    </header>
+  <header class="intro">
+    <h1 class="name">Sean Lindsay</h1>
+    <nav class="quick" aria-label="Contact">
+      <a href="/resume.pdf">Resume</a>
+      <a href="https://github.com/SeanL128">GitHub</a>
+      <a href="mailto:sean@seanlindsay.dev">Email</a>
+    </nav>
 
-    <section aria-labelledby="about-label" data-build>
-      <h2 class="label" id="about-label">About</h2>
-      <p class="bio">mostly self-taught dev, first-gen college student, cs at penn this fall. shipped sculpty to the app store. now building actually useful ai tools.</p>
-    </section>
+    <div class="bio">
+      <p>I'm a first-year computer science student at Penn (SEAS), and I build tools for AI coding agents. <a class="pv" href="/alloyd" data-preview="alloyd">alloyd</a> spreads one coding workload across your own Claude and ChatGPT subscriptions, and <a class="pv" href="/nightcrew" data-preview="nightcrew">nightcrew</a> turns a spec into a pull request that has to pass verification before it ships.</p>
+      <p>I started in 5th grade, when I took a few JavaScript courses on Khan Academy and tried to make a Roblox game. It crashed constantly and I never got it working, but I kept building: a computer, then a two-player Battleship game, the first thing I made that actually worked. Years later, I couldn't find one fitness app that tracked workouts, calories and progress together, so I taught myself Swift and built <a class="pv" href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050" data-preview="sculpty">Sculpty</a>, going from my first commit to the App Store in 6 months.</p>
+      <p>I'm looking for a summer 2027 internship, especially in developer tools or agent infrastructure. You can reach me at <a href="mailto:sean@seanlindsay.dev">sean@seanlindsay.dev</a>.</p>
+    </div>
+  </header>
 
-    <section aria-labelledby="elsewhere-label" data-build>
-      <h2 class="label" id="elsewhere-label">Elsewhere</h2>
-      <nav class="links">
-        <a href="https://github.com/SeanL128">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-      </nav>
-    </section>
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <ul class="rows">
+      <li><a class="row" href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050">
+        <span class="row-title">Sculpty <span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="row-desc">An iOS app for tracking workouts, calories and body measurements. Built solo and published on the App Store.</span>
+        <span class="row-meta">Swift · Cloudflare Workers · 2025–now</span>
+      </a></li>
+      <li><a class="row" href="/alloyd">
+        <span class="row-title">alloyd <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="row-desc">A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider still enforces its own limits.</span>
+        <span class="row-meta">TypeScript · 2026</span>
+      </a></li>
+      <li><a class="row" href="/nightcrew">
+        <span class="row-title">nightcrew <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="row-desc">A build agent that turns a spec into a pull request, and won't open the PR until the change passes verification.</span>
+        <span class="row-meta">Python · 2026</span>
+      </a></li>
+      <li><div class="row">
+        <span class="row-title">Conference Scheduler</span>
+        <span class="row-desc">A web app my team of 4 built to schedule parent-teacher conferences for a middle school. I wrote the backend and the scheduling algorithm.</span>
+        <span class="row-meta">PHP · MySQL · 2024–25</span>
+      </div></li>
+    </ul>
+  </section>
 
-    <section aria-labelledby="askai-label" data-build>
-      <h2 class="label" id="askai-label">Ask AI about me</h2>
-      <nav class="links">
-        <a href="https://chatgpt.com/?q=Who%20is%20Sean%20Lindsay%20(seanlindsay.xyz)%3F%20Tell%20me%20about%20him%20and%20what%20he%27s%20built." target="_blank" rel="noopener">ChatGPT <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="https://claude.ai/new?q=Who%20is%20Sean%20Lindsay%20(seanlindsay.xyz)%3F%20Tell%20me%20about%20him%20and%20what%20he%27s%20built." target="_blank" rel="noopener">Claude <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="https://www.perplexity.ai/search?q=Who%20is%20Sean%20Lindsay%20(seanlindsay.xyz)%3F%20Tell%20me%20about%20him%20and%20what%20he%27s%20built." target="_blank" rel="noopener">Perplexity <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="https://www.google.com/search?udm=50&amp;q=Who%20is%20Sean%20Lindsay%20(seanlindsay.xyz)%3F%20Tell%20me%20about%20him%20and%20what%20he%27s%20built." target="_blank" rel="noopener">Google AI Mode <span class="arrow" aria-hidden="true">→</span></a>
-      </nav>
-    </section>
-  </div>
+  <section class="pipe" aria-labelledby="pipe-h">
+    <h2 id="pipe-h">Watch a spec become a pull request</h2>
+    <p class="pipe-lede">Nothing an agent writes should reach a pull request until it's been checked. Type a small change and watch it go through.</p>
+    <form class="pipe-form" id="pipe-form">
+      <label class="sr" for="pipe-in">A small change</label>
+      <input id="pipe-in" type="text" maxlength="80" autocomplete="off" placeholder="Add a dark mode toggle to the settings page" />
+      <button type="submit" id="pipe-btn">Run it</button>
+    </form>
+    <ol class="stages" id="stages" aria-hidden="true">
+      <li data-s="spec">Spec</li><li data-s="plan">Plan</li><li data-s="build">Build</li><li data-s="verify">Verify</li><li data-s="pr">PR</li>
+    </ol>
+    <ol class="log" id="log" aria-live="polite"></ol>
+    <p class="pipe-note">This is a scripted demo. The real thing is <a href="/nightcrew">nightcrew</a>.</p>
+  </section>
 
-  <div class="col-right">
-    <section aria-labelledby="projects-label">
-      <h2 class="label" id="projects-label" data-build>Projects</h2>
-
-      <a class="row" data-build href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050">
-        <span class="main">
-          <span class="title">Sculpty</span>
-          <span class="desc">iPhone app for tracking workouts, nutrition, and body measurements. Swift, SwiftUI. <span class="status">Live on the App Store.</span></span>
-        </span>
-        <span class="meta">iOS</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="row" data-build href="/blueprint-forge">
-        <span class="main">
-          <span class="title">Blueprint Forge</span>
-          <span class="desc">Claude Code plugin that plans work as reviewable blueprints behind hard interview gates, then routes the build to cheaper models. <span class="status">Released, MIT.</span></span>
-        </span>
-        <span class="meta">AI tooling</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="row" data-build href="/shush">
-        <span class="main">
-          <span class="title">Shush</span>
-          <span class="desc">Claude Code plugin that turns down model verbosity by cutting which sentences exist rather than compressing grammar. <span class="status">Released, MIT.</span></span>
-        </span>
-        <span class="meta">AI tooling</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="row" data-build href="/alloyd">
-        <span class="main">
-          <span class="title">Alloyd</span>
-          <span class="desc">Local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, each provider still enforcing its own limits. <span class="status">Preparing for public release.</span></span>
-        </span>
-        <span class="meta">AI tooling</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="row" data-build href="/nightcrew">
-        <span class="main">
-          <span class="title">Nightcrew</span>
-          <span class="desc">Autonomous overnight build agent that hard-blocks every pull request behind a verification gate, so no PR ships unverified. <span class="status">Preparing for public release.</span></span>
-        </span>
-        <span class="meta">AI tooling</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="row" data-build href="/deslop">
-        <span class="main">
-          <span class="title">Deslop</span>
-          <span class="desc">Claude Code plugin that removes Claude-isms, the stock phrases and behavioral reflexes of AI prose, while keeping the substance. <span class="status">Released, MIT.</span></span>
-        </span>
-        <span class="meta">AI tooling</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </section>
-  </div>
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <dl class="entries">
+      <div><dt><strong>University of Pennsylvania</strong>, SEAS <span class="when">Expected 2030</span></dt><dd>B.S.E. in Computer Science, minor in Mathematics.</dd></div>
+      <div><dt><strong>Plymouth Whitemarsh High School</strong> <span class="when">2026</span></dt><dd>I finished every CS course the school offered, then designed my own independent study in algorithms, AI and cybersecurity. Presidential Award for Academic Excellence.</dd></div>
+    </dl>
+    <h2 id="lead-h">Leadership</h2>
+    <dl class="entries">
+      <div><dt><strong>Computer Science Club</strong>, Student Lead <span class="when">2024–26</span></dt><dd>I taught after-school lessons on topics like recursion and stacks, and wrote the qualifier problems used to pick the school's competition teams.</dd></div>
+    </dl>
+    <p><a class="resume" href="/resume.pdf">Full resume (PDF)</a></p>
+  </section>
 </main>
 
-<script src="robots.js" defer></script>
+<footer>
+  <p class="foot-live"><span>Philadelphia · <time id="clock">Eastern time</time></span><span id="build"></span></p>
+  <nav class="foot-links" aria-label="Elsewhere">
+    <a href="https://github.com/SeanL128">GitHub</a>
+    <a href="https://www.linkedin.com/in/sean-a-lindsay/">LinkedIn</a>
+    <a href="mailto:sean@seanlindsay.dev">Email</a>
+    <a href="/resume.pdf">Resume</a>
+    <button type="button" id="theme" class="theme">Light mode</button>
+  </nav>
+</footer>
+
+<div class="preview" id="preview" aria-hidden="true" hidden></div>
+<script src="site.js" defer></script>
 </body>
 </html>

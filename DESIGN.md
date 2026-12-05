@@ -1,79 +1,62 @@
-# Design — Sean Lindsay Portfolio
+# Design — seanlindsay.dev
 
-The purpose of this page is narrow and deliberate: get a visitor to a project link (and to GitHub) as fast as possible. Everything below serves that goal. It is a landing page, not a résumé — but the system is built so that more can be added later without a redesign.
-
----
-
-## Principles
-
-1. **One job.** The page points people to the work. Name, two projects, and a short set of links — nothing that competes with that.
-2. **Restraint over decoration.** Minimal by intent. Empty space is a feature, not a gap to fill. No cards, no boxes, no gradients, no ornament.
-3. **Content first.** Everything readable is real, static HTML. Nothing important waits on scripts, and the page is legible with styles or motion stripped away.
-4. **Quietly confident.** The tone is understated. The work speaks; the layout gets out of its way.
-5. **Room to grow.** The structure is a simple vertical stack of labelled sections. New sections (bio, skills, credentials) slot in using the same pattern rather than forcing a new layout.
-
----
+Product context (users, purpose, principles) lives in `PRODUCT.md`. This file covers the visual system as built in `index.html`, `styles.css` and `site.js`. Plain HTML, CSS and JS: no framework, no build step.
 
 ## Layout
 
-- A single centered column, roughly 660px at its widest, vertically centered in the viewport so the page reads as one calm screen rather than something to scroll.
-- A strict vertical rhythm: a header block, then labelled sections separated by generous vertical space.
-- **Left-aligned throughout.** Text sits on a shared left edge; only trailing meta (a project's stack, a link arrow) drifts to the right.
-- Sections are introduced by a small uppercase label ("Projects", "Elsewhere"). Adding a future section means adding another label and its rows — the grammar stays identical.
-- Project entries are **rows, not cards**: title, a short descriptor, and a subtle trailing arrow, divided by hairline rules. This scales cleanly from two projects to many.
-
----
+- One page, one centered column (`--col: 38rem`, 1.5rem side padding). Order: bio → selected work → pipeline → Education and Leadership → footer.
+- The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Nothing animated sits above the fold.
+- Project entries are full-width link rows divided by hairlines: title with an arrow, a one-line description, then meta. No cards.
+- Doc pages (`/alloyd`, `/nightcrew`, `/deslop`, `/shush`, `/blueprint-forge`) are separate and carry their own inline styles. They don't load `styles.css`.
 
 ## Type
 
-- **One typeface: Helvetica Neue** (with Helvetica / Arial as the system fallback). A single neutral grotesque keeps the page honest and fast — no font loading, nothing trying too hard.
-- **Three roles only:**
-  - *Name* — larger, medium weight, tight letter-spacing. The one moment of scale.
-  - *Body / project titles* — regular reading size, plain weight.
-  - *Labels & meta* — small, uppercase, widely letter-spaced, muted. Used for section headers and secondary detail.
-- Weight and color, not extra fonts, carry the hierarchy.
-
----
+- **Bricolage Grotesque only**, a Google Fonts variable font (opsz 12–96, wght 300–800). Weight and optical size carry the hierarchy, not extra families.
+- Name: clamp(2.75rem, 9vw, 4.25rem), wght 750, opsz 96, tight tracking.
+- h2: 1.6rem, wght 700, opsz 60.
+- Body: 1.125rem, line-height 1.65. The first bio paragraph runs larger, at 1.3rem.
+- Meta and dates: 0.9rem in `--soft`.
 
 ## Color
 
-A near-monochrome dark palette. Contrast comes from a small number of grays, not from hue.
+Dark by default, with a light toggle in the footer. The choice is saved in `localStorage` and applied before first paint. All colors are OKLCH tokens on `:root` and `[data-theme="light"]`.
 
-- **Background** — near-black, very slightly warm.
-- **Primary text** — off-white (never pure white except the name and project titles).
-- **Secondary text** — mid-gray for descriptors and inactive links.
-- **Hairlines & dividers** — a dim gray, barely there.
-- **Accent** — deliberately optional and muted. By default the accent is a low-key gray so the page reads as truly neutral; it can be tinted (a soft blue, green, or amber) to lightly color the small marks — section labels and link arrows — without changing the overall calm. The accent is a seasoning, never a headline. It is applied through a single control so a change stays consistent everywhere at once.
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` | 0.17 0.006 260 | 0.985 0.002 260 | page |
+| `--ink` | 0.94 0.005 260 | 0.21 0.01 260 | body text |
+| `--soft` | 0.76 0.01 260 | 0.45 0.012 260 | secondary text |
+| `--hair` | 0.29 0.008 260 | 0.89 0.006 260 | rules, empty tracks |
+| `--raise` | 0.21 0.007 260 | 0.955 0.004 260 | inputs, previews |
+| `--red` | 0.66 0.2 15 | 0.52 0.2 15 | links, focus ring, active stage |
+| `--red-fill` | 0.5 0.19 15 | same | fills under white text |
+| `--amber` | 0.8 0.13 80 | 0.52 0.12 70 | failure states |
+| `--blue` | 0.68 0.13 250 | 0.5 0.14 250 | ChatGPT meter in the alloyd preview |
 
-Light mode is possible with the same system (warm off-white paper, ink text, one restrained accent) but dark is the chosen default.
+Rules:
+- Crimson covers 10% of the surface or less, and it never marks an error. Failures use amber.
+- The Sculpty preview is always dark, with a blue accent, because it mirrors the app. It uses fixed hex values rather than theme tokens.
 
----
+Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text pair passes AA:
+- Dark: ink/bg 16.0, soft/bg 8.9, red/bg 5.6, red/raise 5.2, amber/raise 9.4, white/red-fill 6.7.
+- Light: ink/bg 17.0, soft/bg 7.1, red/bg 5.9, red/raise 5.4, amber/raise 5.0 (the lowest pair), white/red-fill 6.7.
+- Sculpty preview: the lowest pair is 7.1.
 
-## Interaction & motion
+## Interaction and motion
 
-- **Links** brighten to full white on hover; project rows nudge slightly to the right. That is the entire baseline interaction vocabulary — small, quick, reversible.
-- **Motion is a garnish, never a gate.** Any entrance animation runs once, briefly, and then the page is fully static, selectable HTML. Repeat visitors, impatient visitors, and anyone who scrolls or types skip straight to the finished page.
-- **Accessibility is non-negotiable:** reduced-motion preferences skip all motion; the page is fully usable by keyboard; focus is visible; contrast holds.
+- **Links:** underlined. The underline thickens on hover. In work rows, the title turns crimson and the arrow nudges 3px.
+- **Pipeline:** a scripted run through Spec → Plan → Build → Verify → PR. Verify fails once (amber) and sends the work back to Build, then passes. The log has a fixed min-height so the page doesn't shift during a run. A footnote says it's a demo. There's no live AI.
+- **Hover previews** (alloyd, nightcrew, Sculpty):
+  - Small looping demos in one fixed-position panel.
+  - They open on mouse hover or keyboard focus, and close on leave, blur, Escape or scroll.
+  - Desktop only: `(hover: none)` hides them, and phones get plain links.
+- **Footer:**
+  - Philadelphia time, refreshed every 15s.
+  - A build hash read from the GitHub API at runtime. It fails silently if the unauthenticated rate limit (60 requests an hour per IP) is hit.
+- **Reduced motion:** the CSS drops every animation and transition. The pipeline prints all lines at once, and each preview renders its finished frame with no timers.
 
----
+## Avoid
 
-## Content model
-
-The page is content-driven from a single source of truth. Facts, links, and copy are never invented in the design — where a detail isn't provided, it's shown as written rather than filled in.
-
-Current sections:
-
-- **Header** — name and a one-line identifier (field · school · role).
-- **Projects** — each with a title, a short one-line descriptor, and an outbound link. The hero project's live/App-Store status is noted inline.
-- **Elsewhere** — GitHub (the primary destination), LinkedIn, email.
-
-Future sections would follow the same labelled-stack pattern, in rough priority order: a short bio, skills, then credentials. None of these require changing the layout, type, or color system — only adding rows.
-
----
-
-## What this page deliberately avoids
-
-- Long-form résumé content, timelines, or metrics that aren't provided.
-- Multiple typefaces, accent colors, or decorative imagery.
-- Cards, shadows, gradients, and container chrome.
-- Any effect that slows the path to a project link or gets in the way of reading.
+- A terminal look, 3D/WebGL, violet/chartreuse/sky-blue accents, and card grids.
+- Hero metrics, and anything animated that blocks the first-screen skim.
+- `innerHTML` with visitor input. A hook enforces this: the pipeline log builds its lines as DOM nodes, and the static preview templates are marked `xss-ok`.
