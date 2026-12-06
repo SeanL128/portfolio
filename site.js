@@ -257,13 +257,17 @@
         ], T);
         setTimeout(function () { tag.querySelector(".sig-dots").textContent = "✓"; }, 4750);
       }
+      // Every track starts at offset 0: a missing 0 keyframe is filled from the element's own style, which
+      // flashed the full note (and a full-width selection) before their turn.
       hl.animate([
+        { transform: "scaleX(0)", opacity: 1, offset: 0 },
         { transform: "scaleX(0)", opacity: 1, offset: 1950 / T, easing: ease },
         { transform: "scaleX(1)", opacity: 1, offset: 2750 / T },
         { transform: "scaleX(1)", opacity: 1, offset: 5300 / T },
         { transform: "scaleX(1)", opacity: 0, offset: 1 }
       ], { duration: T, fill: "both" });
       note.animate([
+        { clipPath: "inset(0 100% 0 0)", offset: 0 },
         { clipPath: "inset(0 100% 0 0)", offset: 3550 / T, easing: type },
         { clipPath: "inset(0 0 0 0)", offset: 4750 / T }
       ], { duration: T, fill: "backwards" });
