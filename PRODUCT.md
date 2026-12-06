@@ -20,7 +20,7 @@ Plain, specific, quietly confident. A person's story with live details, not a pr
 - Multi-page portfolio templates, card grids, hero-metric sections.
 
 ## Design Principles
-1. The first screen is for the recruiter: nothing animated blocks the skim.
+1. The first screen is for the recruiter: nothing animated blocks the skim. It carries one signature moment (an agent caret verifies Sculpty is live on the App Store), which plays once, in under 2.5s, without moving or covering the text.
 2. Show, don't claim: tiny live demos instead of adjectives.
 3. Honest about what's scripted: the pipeline says it's a demo.
 4. One deep piece, not many effects.

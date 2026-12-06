@@ -174,7 +174,7 @@
     pv.style.left = x + "px"; pv.style.top = Math.max(m, y) + "px";
   }
   function show(a) {
-    if (!canHover.matches || current === a) return;
+    if (sigBusy || !canHover.matches || current === a) return;
     hide();
     current = a;
     demos[a.dataset.preview]();
@@ -195,4 +195,73 @@
   });
   addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   addEventListener("scroll", hide, { passive: true });
+
+  /* Signature moment (DESIGN.md): once per browser session, a caret tagged "nightcrew" selects "Sculpty"
+     in the bio and types a ✓ note that stays as a link to the listing. The note is inserted at load
+     (hidden until its turn) so the bio never reflows while someone is reading it. */
+  var sigBusy = false;
+  (function () {
+    var word = document.querySelector('.bio .pv[data-preview="sculpty"]');
+    if (!word) return;
+    var note = document.createElement("a");
+    note.className = "sig-note"; note.href = word.href;
+    note.setAttribute("aria-label", "Verified: Sculpty is live on the App Store");
+    note.textContent = "✓ live on the App Store";
+    word.after(" ", note);
+    var seen = null;
+    try { seen = sessionStorage.getItem("sig"); } catch (e) {}
+    if (seen || reduced.matches || !("IntersectionObserver" in window) || !note.animate) return;
+    note.classList.add("wait");
+    var ready = Promise.all([wait(450), document.fonts ? document.fonts.ready : 0]); // after the name rule, on final metrics
+    var seenIo = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      seenIo.disconnect(); ready.then(play);
+    }, { threshold: 1 });
+    seenIo.observe(word);
+
+    function play() {
+      try { sessionStorage.setItem("sig", "1"); } catch (e) {}
+      sigBusy = true; hide();
+      var X = scrollX, Y = scrollY, w = word.getBoundingClientRect();
+      note.classList.remove("wait");
+      var n = note.getBoundingClientRect(); // nowrap: always one box, maybe on the next line
+      var hl = document.createElement("div"), caret = document.createElement("div"), tag = document.createElement("span");
+      hl.className = "sig-hl"; caret.className = "sig-caret"; tag.className = "sig-tag";
+      [hl, caret, tag].forEach(function (el) { el.setAttribute("aria-hidden", "true"); });
+      tag.textContent = "nightcrew";
+      hl.style.cssText = "left:" + (w.left + X) + "px;top:" + (w.top + Y) + "px;width:" + w.width + "px;height:" + w.height + "px";
+      caret.style.height = w.height + "px";
+      document.body.append(hl, caret, tag);
+      // The tag rides in the empty margin left of the column, level with the caret, so it covers no words.
+      // Too narrow for it (phones): caret and selection only.
+      var col = word.closest(".bio").getBoundingClientRect().left, gap = 18;
+      var gx = col - gap - tag.offsetWidth, dy = (w.height - tag.offsetHeight) / 2;
+      if (gx < 8) { tag.remove(); tag = null; }
+
+      var T = 1900, ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+      function at(x, y, o) { return { transform: "translate(" + (x + X) + "px," + (y + Y) + "px)", opacity: o, easing: ease }; }
+      // 0–.08 caret fades in · –.34 selects the word · hold · .47–.79 types the note · –.95 leaves
+      var k = [at(w.left, w.top, 0), at(w.left, w.top, 1), at(w.right, w.top, 1), at(w.right, w.top, 1),
+               at(n.left, n.top, 1), at(n.right, n.top, 1), at(n.right, n.top, 0)];
+      [0, .08, .34, .47, .47, .79, .95].forEach(function (o, i) { k[i].offset = o; });
+      k.push({ transform: k[6].transform, opacity: 0, offset: 1 });
+      caret.animate(k, T);
+      if (tag) tag.animate(k.map(function (f, i) {
+        var y = (i < 4 ? w.top : n.top) + dy + Y;
+        return { transform: "translate(" + (gx + X) + "px," + y + "px)", opacity: f.opacity, offset: f.offset, easing: ease };
+      }), T);
+      hl.animate([
+        { transform: "scaleX(0)", opacity: 1, offset: .08, easing: ease },
+        { transform: "scaleX(1)", opacity: 1, offset: .34 },
+        { transform: "scaleX(1)", opacity: 1, offset: .79 },
+        { transform: "scaleX(1)", opacity: 0, offset: .95 }
+      ], { duration: T, fill: "both" });
+      note.animate([
+        { clipPath: "inset(0 100% 0 0)", offset: .47, easing: ease },
+        { clipPath: "inset(0 0 0 0)", offset: .79 }
+      ], { duration: T, fill: "backwards" }).onfinish = function () {
+        hl.remove(); caret.remove(); if (tag) tag.remove(); sigBusy = false;
+      };
+    }
+  })();
 })();
