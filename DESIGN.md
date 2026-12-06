@@ -5,7 +5,7 @@ Product context (users, purpose, principles) lives in `PRODUCT.md`. This file co
 ## Layout
 
 - One page, one centered column (`--col: 38rem`, 1.5rem side padding). Order: bio → selected work → pipeline → Education and Leadership → footer.
-- The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Nothing animated sits above the fold, with one exception: on load, a short crimson rule (3rem × 2px) draws under the name in 0.35s and stays. Text never waits on it.
+- The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Two motions live there, and text never waits on either: on load, a short crimson rule (3rem × 2px) draws under the name in 0.35s and stays; then the signature moment (below) plays once on the word "Sculpty".
 - Project entries are full-width link rows divided by hairlines: title with an arrow, a one-line description, then meta. No cards.
 - Doc pages (`/alloyd`, `/nightcrew`, `/deslop`, `/shush`, `/blueprint-forge`) are separate. They share `docs.css`, whose tokens mirror `styles.css`, and the theme toggle in `theme.js`. They use the same h2 as the home page and link back with relative URLs. The repo-launch skill's `doc-page-template.html` produces new ones in this format.
 
@@ -48,6 +48,7 @@ Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text
 - **Work rows:** on hover or focus, a crimson hairline sweeps along the top border, the title turns crimson, and the arrow moves 6px (↗ moves up and right).
 - **Ask an AI:** each provider link ends in a crimson ↗ that moves up and right on hover. The underline stops before the arrow.
 - **Scroll reveals (home only):** each section below the fold fades up 12px once as it enters the viewport; the Selected work rows follow 60ms apart. site.js adds the hidden state, so visitors without JS see everything. Sections whose top is in the upper 90% of the viewport at load, and visits with a #hash, skip the reveal; a section with only a sliver showing at the bottom still reveals.
+- **Signature moment (home only):** once per browser session (sessionStorage), when "Sculpty" in the bio is fully in view and the name rule has finished, a crimson caret selects the word, types a small crimson "✓ live on the App Store" note after it, and leaves (1.9s). A "nightcrew" tag rides in the left margin, level with the caret, with a tick to the column edge; when the margin is too narrow for it (phones), there's no tag. The note stays as a link to the listing, with the accessible name "Verified: Sculpty is live on the App Store" so it isn't heard as a duplicate of the Sculpty link. site.js inserts the note at load, hidden until its turn, so the bio never reflows mid-read. Later loads in the session, reduced motion and print show the note in place with no caret; without JS there's no note. Caret, selection and tag are `aria-hidden`, and the Sculpty hover preview is suppressed while the caret runs.
 - **Forced colors and print:** background-layer underlines disappear in Windows High Contrast and in print, so both get a plain `text-decoration` underline instead. Print also shows every section, revealed or not.
 - **Pipeline:** a scripted run through Spec → Plan → Build → Verify → PR. Verify fails once (amber) and sends the work back to Build, then passes. The log has a fixed min-height so the page doesn't shift during a run. A footnote says it's a demo. There's no live AI.
 - **Hover previews** (alloyd, nightcrew, Sculpty):
@@ -57,7 +58,7 @@ Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text
 - **Footer:**
   - Philadelphia time, refreshed every 15s.
   - A build hash read from the GitHub API at runtime. It fails silently if the unauthenticated rate limit (60 requests an hour per IP) is hit.
-- **Reduced motion:** the CSS drops every animation and transition, and site.js skips the reveals. The name rule shows already drawn. The pipeline prints all lines at once, and each preview renders its finished frame with no timers.
+- **Reduced motion:** the CSS drops every animation and transition, and site.js skips the reveals and the caret. The name rule shows already drawn and the ✓ note shows in place. The pipeline prints all lines at once, and each preview renders its finished frame with no timers.
 
 ## Avoid
 
