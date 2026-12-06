@@ -228,7 +228,7 @@
       var hl = document.createElement("div"), caret = document.createElement("div"), tag = document.createElement("span");
       hl.className = "sig-hl"; caret.className = "sig-caret"; tag.className = "sig-tag";
       [hl, caret, tag].forEach(function (el) { el.setAttribute("aria-hidden", "true"); });
-      tag.textContent = "nightcrew";
+      tag.innerHTML = 'nightcrew <span class="sig-dots"><i></i><i></i><i></i></span>'; // xss-ok: static
       hl.style.cssText = "left:" + (w.left + X) + "px;top:" + (w.top + Y) + "px;width:" + w.width + "px;height:" + w.height + "px";
       caret.style.height = w.height + "px";
       document.body.append(hl, caret, tag);
@@ -238,30 +238,36 @@
       var gx = col - gap - tag.offsetWidth, dy = (w.height - tag.offsetHeight) / 2;
       if (gx < 8) { tag.remove(); tag = null; }
 
-      var T = 1900, ease = "cubic-bezier(0.22, 1, 0.36, 1)";
-      function at(x, y, o) { return { transform: "translate(" + (x + X) + "px," + (y + Y) + "px)", opacity: o, easing: ease }; }
-      // 0–.08 caret fades in · –.34 selects the word · hold · .47–.79 types the note · –.95 leaves
-      var k = [at(w.left, w.top, 0), at(w.left, w.top, 1), at(w.right, w.top, 1), at(w.right, w.top, 1),
-               at(n.left, n.top, 1), at(n.right, n.top, 1), at(n.right, n.top, 0)];
-      [0, .08, .34, .47, .47, .79, .95].forEach(function (o, i) { k[i].offset = o; });
-      k.push({ transform: k[6].transform, opacity: 0, offset: 1 });
-      caret.animate(k, T);
-      if (tag) tag.animate(k.map(function (f, i) {
-        var y = (i < 4 ? w.top : n.top) + dy + Y;
-        return { transform: "translate(" + (gx + X) + "px," + y + "px)", opacity: f.opacity, offset: f.offset, easing: ease };
-      }), T);
+      // Timeline (ms): appears · blinks in place while the tag's dots pulse (thinking) · selects the word ·
+      // types the note one character per step · tag turns to ✓ · blinks once · leaves.
+      var T = 5800, ease = "cubic-bezier(0.22, 1, 0.36, 1)", step = "step-end";
+      var type = "steps(" + note.textContent.length + ", jump-end)";
+      function fr(ms, x, y, o, e) { return { transform: "translate(" + (x + X) + "px," + (y + Y) + "px)", opacity: o, offset: ms / T, easing: e || ease }; }
+      caret.animate([
+        fr(0, w.left, w.top, 0), fr(350, w.left, w.top, 1, step),
+        fr(750, w.left, w.top, 0, step), fr(1150, w.left, w.top, 1, step), fr(1550, w.left, w.top, 0, step),
+        fr(1950, w.left, w.top, 1), fr(2750, w.right, w.top, 1),
+        fr(3250, w.right, w.top, 1), fr(3550, n.left, n.top, 1, type), fr(4750, n.right, n.top, 1, step),
+        fr(5050, n.right, n.top, 0, step), fr(5300, n.right, n.top, 1), fr(T, n.right, n.top, 0)
+      ], T);
+      if (tag) {
+        tag.animate([
+          fr(0, gx, w.top + dy, 0), fr(350, gx, w.top + dy, 1), fr(3250, gx, w.top + dy, 1),
+          fr(3550, gx, n.top + dy, 1), fr(5300, gx, n.top + dy, 1), fr(T, gx, n.top + dy, 0)
+        ], T);
+        setTimeout(function () { tag.querySelector(".sig-dots").textContent = "✓"; }, 4750);
+      }
       hl.animate([
-        { transform: "scaleX(0)", opacity: 1, offset: .08, easing: ease },
-        { transform: "scaleX(1)", opacity: 1, offset: .34 },
-        { transform: "scaleX(1)", opacity: 1, offset: .79 },
-        { transform: "scaleX(1)", opacity: 0, offset: .95 }
+        { transform: "scaleX(0)", opacity: 1, offset: 1950 / T, easing: ease },
+        { transform: "scaleX(1)", opacity: 1, offset: 2750 / T },
+        { transform: "scaleX(1)", opacity: 1, offset: 5300 / T },
+        { transform: "scaleX(1)", opacity: 0, offset: 1 }
       ], { duration: T, fill: "both" });
       note.animate([
-        { clipPath: "inset(0 100% 0 0)", offset: .47, easing: ease },
-        { clipPath: "inset(0 0 0 0)", offset: .79 }
-      ], { duration: T, fill: "backwards" }).onfinish = function () {
-        hl.remove(); caret.remove(); if (tag) tag.remove(); sigBusy = false;
-      };
+        { clipPath: "inset(0 100% 0 0)", offset: 3550 / T, easing: type },
+        { clipPath: "inset(0 0 0 0)", offset: 4750 / T }
+      ], { duration: T, fill: "backwards" });
+      setTimeout(function () { hl.remove(); caret.remove(); if (tag) tag.remove(); sigBusy = false; }, T);
     }
   })();
 })();
