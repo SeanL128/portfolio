@@ -44,8 +44,15 @@ body {
 main, footer { max-width: var(--col); margin: 0 auto; padding: 0 1.5rem; }
 main { padding-top: clamp(3rem, 11vh, 7rem); }
 
-a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
+/* Underline drawn with two background layers so it can animate: a 1px rest line, and a 2px line that draws left to right on hover/focus. */
+a {
+  color: var(--red);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / var(--draw, 0%) 2px no-repeat,
+              linear-gradient(currentColor, currentColor) 0 100% / var(--rest, 100%) 1px no-repeat;
+  transition: background-size .35s var(--ease);
+}
+a:hover, a:focus-visible { --draw: 100%; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 3px; }
 
 .skip { position: absolute; left: 1rem; top: -3rem; padding: .4rem .8rem; background: var(--raise); z-index: 3; }
@@ -61,6 +68,18 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: -0.035em;
   line-height: .95;
 }
+/* The one first-load entrance (DESIGN.md): a short crimson rule draws under the name and stays. */
+.name::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: .8rem;
+  background: var(--red);
+  transform-origin: left;
+  animation: rule .35s var(--ease) .05s both;
+}
+@keyframes rule { from { transform: scaleX(0); } }
 .quick { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin: 1.1rem 0 2.25rem; font-size: 1rem; font-weight: 550; }
 .bio p { margin: 0 0 1.15em; text-wrap: pretty; }
 .bio p:first-child { font-size: 1.3rem; line-height: 1.5; font-weight: 450; letter-spacing: -0.01em; }
@@ -82,6 +101,8 @@ h2 {
 /* Work rows */
 .rows { list-style: none; margin: 0; padding: 0; }
 .row {
+  position: relative;
+  background: none;
   display: grid;
   gap: .2rem;
   padding: 1.15rem 0;
@@ -94,8 +115,27 @@ h2 {
 .row-desc { color: var(--soft); text-wrap: pretty; }
 .row-meta { color: var(--soft); font-size: .9rem; }
 .arrow { display: inline-block; color: var(--red); transition: transform .25s var(--ease); }
-a.row:hover .arrow, a.row:focus-visible .arrow { transform: translate(3px, 0); }
+a.row::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: -1px;
+  height: 1px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s var(--ease);
+}
+a.row:hover::before, a.row:focus-visible::before { transform: scaleX(1); }
+a.row:hover .arrow, a.row:focus-visible .arrow { transform: translate(6px, 0); }
+a:hover .arrow.ext, a:focus-visible .arrow.ext { transform: translate(4px, -4px); }
 a.row:hover .row-title { color: var(--red); }
+
+/* Scroll reveals: site.js adds .reveal only to sections below the fold, so no-JS and reduced-motion visitors see everything at once. */
+.reveal, .reveal .rows li { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal .rows li { transform: translateY(8px); transition-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.reveal.in, .reveal.in .rows li { opacity: 1; transform: none; }
+.rows li:nth-child(2) { --i: 1; }
+.rows li:nth-child(3) { --i: 2; }
+.rows li:nth-child(4) { --i: 3; }
 
 /* Pipeline (decisions 7, 15) */
 .pipe-lede { margin: 0 0 1.25rem; color: var(--soft); }
@@ -172,6 +212,9 @@ a.row:hover .row-title { color: var(--red); }
 .resume { font-weight: 600; }
 .ask-h { margin-top: 2.75rem; }
 .quick.ask { margin: 0; }
+/* Underline stops before the trailing ↗ (space + glyph is ~1em). */
+.ask a { --rest: calc(100% - 1em); }
+.ask a:hover, .ask a:focus-visible { --draw: calc(100% - 1em); }
 
 /* Footer (decision 16) */
 footer { margin-top: clamp(4.5rem, 14vh, 8rem); padding-bottom: 3rem; font-size: .95rem; color: var(--soft); }

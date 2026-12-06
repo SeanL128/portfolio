@@ -5,7 +5,7 @@ Product context (users, purpose, principles) lives in `PRODUCT.md`. This file co
 ## Layout
 
 - One page, one centered column (`--col: 38rem`, 1.5rem side padding). Order: bio → selected work → pipeline → Education and Leadership → footer.
-- The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Nothing animated sits above the fold.
+- The first screen is for the recruiter on a phone: name, Resume / GitHub / Email links, then the bio. Nothing animated sits above the fold, with one exception: on load, a short crimson rule (3rem × 2px) draws under the name in 0.35s and stays. Text never waits on it.
 - Project entries are full-width link rows divided by hairlines: title with an arrow, a one-line description, then meta. No cards.
 - Doc pages (`/alloyd`, `/nightcrew`, `/deslop`, `/shush`, `/blueprint-forge`) are separate. They share `docs.css`, whose tokens mirror `styles.css`, and the theme toggle in `theme.js`. They use the same h2 as the home page and link back with relative URLs. The repo-launch skill's `doc-page-template.html` produces new ones in this format.
 
@@ -44,7 +44,10 @@ Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text
 
 ## Interaction and motion
 
-- **Links:** underlined. The underline thickens on hover. In work rows, the title turns crimson and the arrow nudges 3px.
+- **Links:** a 1px underline at rest. On hover or focus a 2px underline draws left to right over it (two background layers, so it can animate). Doc pages share this through docs.css.
+- **Work rows:** on hover or focus, a crimson hairline sweeps along the top border, the title turns crimson, and the arrow moves 6px (↗ moves up and right).
+- **Ask an AI:** each provider link ends in a crimson ↗ that moves up and right on hover. The underline stops before the arrow.
+- **Scroll reveals (home only):** each section below the fold fades up 12px once as it enters the viewport; the Selected work rows follow 60ms apart. site.js adds the hidden state, so visitors without JS see everything. Sections already on screen at load, and visits with a #hash, skip the reveal.
 - **Pipeline:** a scripted run through Spec → Plan → Build → Verify → PR. Verify fails once (amber) and sends the work back to Build, then passes. The log has a fixed min-height so the page doesn't shift during a run. A footnote says it's a demo. There's no live AI.
 - **Hover previews** (alloyd, nightcrew, Sculpty):
   - Small looping demos in one fixed-position panel.
@@ -53,7 +56,7 @@ Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text
 - **Footer:**
   - Philadelphia time, refreshed every 15s.
   - A build hash read from the GitHub API at runtime. It fails silently if the unauthenticated rate limit (60 requests an hour per IP) is hit.
-- **Reduced motion:** the CSS drops every animation and transition. The pipeline prints all lines at once, and each preview renders its finished frame with no timers.
+- **Reduced motion:** the CSS drops every animation and transition, and site.js skips the reveals. The name rule shows already drawn. The pipeline prints all lines at once, and each preview renders its finished frame with no timers.
 
 ## Avoid
 
