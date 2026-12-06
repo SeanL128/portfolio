@@ -61,7 +61,7 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: -0.035em;
   line-height: .95;
 }
-.quick { display: flex; gap: 1.25rem; margin: 1.1rem 0 2.25rem; font-size: 1rem; font-weight: 550; }
+.quick { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin: 1.1rem 0 2.25rem; font-size: 1rem; font-weight: 550; }
 .bio p { margin: 0 0 1.15em; text-wrap: pretty; }
 .bio p:first-child { font-size: 1.3rem; line-height: 1.5; font-weight: 450; letter-spacing: -0.01em; }
 .pv { font-weight: 600; }
@@ -170,6 +170,8 @@ a.row:hover .row-title { color: var(--red); }
 .entries dd { margin: .15rem 0 0; color: var(--soft); text-wrap: pretty; }
 .when { color: var(--soft); font-size: .9rem; white-space: nowrap; }
 .resume { font-weight: 600; }
+.ask-h { margin-top: 2.75rem; }
+.quick.ask { margin: 0; }
 
 /* Footer (decision 16) */
 footer { margin-top: clamp(4.5rem, 14vh, 8rem); padding-bottom: 3rem; font-size: .95rem; color: var(--soft); }

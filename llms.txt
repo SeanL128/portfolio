@@ -1,35 +1,27 @@
 # Sean Lindsay
 
-> Mostly self-taught developer and incoming CS student at the University of Pennsylvania (SEAS, Class of 2030). Builds AI-driven products and the systems behind them.
+> First-year computer science student at the University of Pennsylvania (SEAS) who builds tools for AI coding agents. Looking for a summer 2027 internship, especially in developer tools or agent infrastructure.
 
 ## About
 
-Sean Lindsay is a mostly self-taught developer and incoming Computer Science student at the University of Pennsylvania (SEAS, Class of 2030). A first-generation college student, he builds across the stack — Swift and iOS, full-stack web, and multi-agent AI systems running on his own self-hosted infrastructure. He designed, built, and shipped Sculpty, a fitness-tracking app, to the App Store before starting college. His focus now is AI product engineering: turning models and agents into products people actually use.
+Sean Lindsay is a first-year B.S.E. Computer Science student at Penn (SEAS), expected 2030, with a minor in Mathematics. He started programming in 5th grade with JavaScript courses on Khan Academy. He taught himself Swift and built Sculpty, going from first commit to the App Store in 6 months. Today he builds tools for AI coding agents.
 
-He is pursuing a mathematics minor and plans to submatriculate into Penn's accelerated CIS master's program.
-
-## Skills
-
-- Languages: Python, JavaScript / TypeScript, Swift, Java, PHP, SQL (MySQL)
-- Builds: iOS apps (Swift / SwiftUI), full-stack web, multi-agent / agentic AI systems, API design, self-hosted / VPS infrastructure
+At Plymouth Whitemarsh High School (2026) he finished every CS course the school offered, then designed an independent study in algorithms, AI and cybersecurity. He received the Presidential Award for Academic Excellence. As Student Lead of the Computer Science Club (2024–26) he taught after-school lessons and wrote the qualifier problems used to pick the school's competition teams.
 
 ## Projects
 
-- [Sculpty](https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050): iPhone app for tracking workouts, nutrition, and body measurements. Swift and SwiftUI. Live on the App Store — his first shipped consumer product, designed, built, and published solo before starting college.
-- [Blueprint Forge](https://seanlindsay.dev/blueprint-forge): Claude Code plugin that plans work as reviewable blueprints behind hard interview and approval gates, then routes the build to cheaper models (including GPT via Codex CLI) against a resumable ledger. Blind-validated and benchmarked across 20+ graded runs; MIT, released on GitHub.
-- Automated Morning Brief: self-hosted daily brief system that gathers calendar, email, weather, and upcoming deadlines into a single summary delivered to Telegram every morning. Python on a VPS with a systemd timer; pulls from CalDAV, Gmail, and Open-Meteo.
-
-## Credentials
-
-- Hackathon winner
-- Placed in the HACC coding competition
-- Led his school's Computer Science Club
-- Independent study in cybersecurity, culminating in a VulnLab capstone
-- Inspirit AI Scholar
+- [alloyd](https://seanlindsay.dev/alloyd): A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider continues to meter and enforce its own limits. TypeScript, 2026.
+- [nightcrew](https://seanlindsay.dev/nightcrew): An autonomous overnight build agent that turns a spec into a pull request and hard-blocks every PR behind a verification gate: an independent test re-run, a tamper check, and a cross-family evidence judge. Python, 2026.
+- [Sculpty](https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050): An iOS app for tracking workouts, calories and body measurements. Built solo and published on the App Store. Swift, Cloudflare Workers, 2025–now.
+- [Blueprint Forge](https://seanlindsay.dev/blueprint-forge): A Claude Code plugin for using the most powerful frontier models while you still have them: batch-create blueprints once, then let cheaper models build them cold months from now.
+- [shush](https://seanlindsay.dev/shush): A Claude Code plugin that cuts model over-explanation by selecting which sentences exist, never compressing grammar.
+- [deslop](https://seanlindsay.dev/deslop): A Claude Code plugin that removes the stock phrases, verbal tics, and behavioral reflexes of AI-generated prose while keeping the substance intact.
+- Conference Scheduler: A web app a team of 4 built to schedule parent-teacher conferences for a middle school. Sean wrote the backend and the scheduling algorithm. PHP, MySQL, 2024–25.
 
 ## Links
 
 - Website: https://seanlindsay.dev/
+- Resume: https://seanlindsay.dev/resume.pdf
 - GitHub: https://github.com/SeanL128
 - LinkedIn: https://www.linkedin.com/in/sean-a-lindsay/
-- Email: seanlindsay2008@gmail.com
+- Email: sean@seanlindsay.dev
