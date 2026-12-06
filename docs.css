@@ -35,12 +35,18 @@ body {
 }
 main { max-width: var(--col); margin: 0 auto; padding: clamp(2.5rem, 8vh, 5rem) 1.5rem 3rem; }
 
-a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
+/* Underline drawn with two background layers so it can animate, same as styles.css: 1px rest line, 2px line drawing left to right on hover/focus. */
+a {
+  color: var(--red);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / var(--draw, 0%) 2px no-repeat,
+              linear-gradient(currentColor, currentColor) 0 100% / var(--rest, 100%) 1px no-repeat;
+  transition: background-size .35s var(--ease);
+}
+a:hover, a:focus-visible { --draw: 100%; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 3px; }
 
-.back { display: inline-block; margin-bottom: clamp(2rem, 6vh, 3.5rem); font-size: 1rem; font-weight: 550; text-decoration: none; }
-.back:hover { text-decoration: underline; }
+.back { --rest: 0%; display: inline-block; margin-bottom: clamp(2rem, 6vh, 3.5rem); font-size: 1rem; font-weight: 550; }
 .arrow { display: inline-block; transition: transform .25s var(--ease); }
 .back:hover .arrow { transform: translateX(-3px); }
 
@@ -95,6 +101,10 @@ footer a { color: var(--soft); }
 .theme { margin-left: auto; font: inherit; font-size: .95rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--hair); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; }
 .theme:hover { border-color: var(--soft); }
 
+/* Background-layer underlines vanish in Windows High Contrast (forced colors) and in print; use a real underline there. */
+@media print, (forced-colors: active) {
+  a { background: none; text-decoration: underline; text-underline-offset: .2em; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
