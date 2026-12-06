@@ -47,7 +47,8 @@ Contrast was measured on 2026-12-04 (OKLCH→sRGB, WCAG 2 ratio), and every text
 - **Links:** a 1px underline at rest. On hover or focus a 2px underline draws left to right over it (two background layers, so it can animate). Doc pages share this through docs.css.
 - **Work rows:** on hover or focus, a crimson hairline sweeps along the top border, the title turns crimson, and the arrow moves 6px (↗ moves up and right).
 - **Ask an AI:** each provider link ends in a crimson ↗ that moves up and right on hover. The underline stops before the arrow.
-- **Scroll reveals (home only):** each section below the fold fades up 12px once as it enters the viewport; the Selected work rows follow 60ms apart. site.js adds the hidden state, so visitors without JS see everything. Sections already on screen at load, and visits with a #hash, skip the reveal.
+- **Scroll reveals (home only):** each section below the fold fades up 12px once as it enters the viewport; the Selected work rows follow 60ms apart. site.js adds the hidden state, so visitors without JS see everything. Sections whose top is in the upper 90% of the viewport at load, and visits with a #hash, skip the reveal; a section with only a sliver showing at the bottom still reveals.
+- **Forced colors and print:** background-layer underlines disappear in Windows High Contrast and in print, so both get a plain `text-decoration` underline instead. Print also shows every section, revealed or not.
 - **Pipeline:** a scripted run through Spec → Plan → Build → Verify → PR. Verify fails once (amber) and sends the work back to Build, then passes. The log has a fixed min-height so the page doesn't shift during a run. A footnote says it's a demo. There's no live AI.
 - **Hover previews** (alloyd, nightcrew, Sculpty):
   - Small looping demos in one fixed-position panel.

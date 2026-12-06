@@ -101,6 +101,10 @@ footer a { color: var(--soft); }
 .theme { margin-left: auto; font: inherit; font-size: .95rem; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--hair); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; }
 .theme:hover { border-color: var(--soft); }
 
+/* Background-layer underlines vanish in Windows High Contrast (forced colors) and in print; use a real underline there. */
+@media print, (forced-colors: active) {
+  a { background: none; text-decoration: underline; text-underline-offset: .2em; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

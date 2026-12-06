@@ -262,6 +262,13 @@ footer { margin-top: clamp(4.5rem, 14vh, 8rem); padding-bottom: 3rem; font-size:
 .scard .fill { background: #3b82f6; }
 
 @media (hover: none) { .preview { display: none; } }
+/* Background-layer underlines vanish in Windows High Contrast (forced colors) and in print; use a real underline there.
+   Print also shows sections that never scrolled into view. */
+@media print, (forced-colors: active) {
+  a { background: none; text-decoration: underline; text-underline-offset: .2em; }
+  .row { text-decoration: none; }
+  .reveal, .reveal .rows li { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

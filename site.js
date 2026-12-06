@@ -9,7 +9,7 @@
   if (!reduced.matches && !location.hash && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { rootMargin: "0px 0px -10% 0px" });
     [].forEach.call(document.querySelectorAll("main > section"), function (s) {
       if (s.getBoundingClientRect().top < innerHeight * 0.9) return; // only a sliver showing still reveals
       s.classList.add("reveal"); io.observe(s);
