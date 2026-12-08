@@ -35,7 +35,7 @@
     <h1 class="name">Alloy'd</h1>
     <p class="ident">cross-subscription AI workload router · TypeScript on Node</p>
     <p class="lede">A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider continues to meter and enforce its own limits.</p>
-    <p class="status-line">v0.1.0 · MIT · <span class="status">built and tested, preparing for public release</span></p>
+    <p class="status-line">v0.2.0 · MIT · <span class="status">public, in active development</span></p>
   </header>
 
   <section aria-labelledby="why-label">
@@ -65,7 +65,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>alloyd dispatch &lt;role&gt; --brief &lt;path.json&gt;</code></span>
-          <span class="desc">Routes one work unit: resolves the role against config and live usage, then runs the vendor command. --dry-run prints the route without executing.</span>
+          <span class="desc">Routes one work unit: resolves the role against config and live usage, then runs the vendor command. --cwd runs it in another directory, and --dry-run prints the route without executing.</span>
         </span>
       </li>
       <li>
@@ -83,7 +83,13 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>alloyd mode &lt;mcp|cli&gt;</code></span>
-          <span class="desc">Switches both vendors' ambient rules between MCP-tool dispatch and `alloyd dispatch` shell calls.</span>
+          <span class="desc">Switches both vendors' ambient rules between MCP-tool dispatch and <code>alloyd dispatch</code> shell calls.</span>
+        </span>
+      </li>
+      <li>
+        <span class="main">
+          <span class="title">MCP tools</span>
+          <span class="desc"><code>dispatch</code> (with <code>background: true</code> for detached jobs), <code>dispatch_result</code> to poll a job, <code>dispatch_cancel</code> to stop one, <code>status</code> for both meters and the job list, and <code>suggest_role</code>.</span>
         </span>
       </li>
     </ul>
@@ -97,7 +103,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>roles</code></span>
-          <span class="desc">User-defined aliases like planner, builder, and reviewer, each mapping to a vendor, model, and effort level.</span>
+          <span class="desc">User-defined aliases like planner, builder, grunt, and reviewer, each mapping to a vendor, model, and effort level.</span>
         </span>
         <span class="meta">object</span>
       </li>
@@ -115,23 +121,46 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
         </span>
         <span class="meta">object</span>
       </li>
+      <li>
+        <span class="main">
+          <span class="title"><code>intercept</code></span>
+          <span class="desc">Which Claude Code subagent types are routed, and the role each maps to. Defaults to grunt and reviewer.</span>
+        </span>
+        <span class="meta">object</span>
+      </li>
+      <li>
+        <span class="main">
+          <span class="title"><code>holdPercent</code></span>
+          <span class="desc">Claude usage at which a failed Codex job is reported instead of re-run on Claude. Defaults to 95.</span>
+        </span>
+        <span class="meta">number</span>
+      </li>
+      <li>
+        <span class="main">
+          <span class="title"><code>maxCodexJobs</code></span>
+          <span class="desc">Most intercepted jobs running on Codex at once. Defaults to 3.</span>
+        </span>
+        <span class="meta">number</span>
+      </li>
     </ul>
   </section>
 
   <section aria-labelledby="how-label">
     <h2 id="how-label">How it works</h2>
     <p>The routing core is a pure, deterministic primitive: given a work unit labeled with a role, it resolves the role to a vendor, model, effort, and dispatch command against the user's config and live usage, then executes it. An optional suggester can classify raw task text into a role first, but it never makes the routing decision.</p>
-    <p>Live usage comes from first-party data on both sides. A statusline hook caches Claude Code's rate-limit payload to a plain file, and the router parses Codex's local session logs for their rate-limit records. Both sources carry a staleness TTL: stale Codex data triggers an active no-op probe, while stale Claude data degrades to static role-split routing, since headless Claude cannot refresh the cache. Either CLI can drive, and either can route work to the other.</p>
+    <p>Live usage comes from first-party data on both sides. The plugin writes Claude Code's rate-limit readings to a plain file from every session, the desktop and web apps included, and the router parses Codex's local session logs for their rate-limit records. A reading counts until its window resets, since usage only rises within a window; once it resets, missing Codex data triggers a no-op probe, while missing Claude data degrades to static role-split routing. Either CLI can drive, and either can route work to the other.</p>
+    <p>In Claude Code, a hook on the Agent tool watches for <code>grunt</code> and <code>reviewer</code> subagent calls. When Codex has more headroom and every check passes (a <code>Verify:</code> line on a grunt brief, the Codex job cap, a working Codex CLI), the call returns at once and a detached runner does the work on Codex, re-runs the Verify command itself, and writes a plain-text report. A watcher delivers each finished job as a notice built only from alloyd's own strings, so no Codex-written text lands in your turn. A Codex failure that left no edits is re-run on Claude; one that left edits is reported with its diff and never re-run. Any check that fails lets the call run on Claude as usual.</p>
+    <p><code>alloyd setup</code> modifies files outside the repo: the statusline entry in <code>~/.claude/settings.json</code>, the ambient rule in <code>~/.claude/CLAUDE.md</code>, and on the Codex side <code>~/.codex/AGENTS.md</code>, the MCP registration in <code>~/.codex/config.toml</code>, the enforcement hook in <code>~/.codex/hooks.json</code>, and the config-setup skill. Each file is backed up beside itself as <code>&lt;file&gt;.bak.&lt;timestamp&gt;</code> each time it changes, and re-running replaces alloyd's own blocks rather than duplicating them. Job records, reports, logs and worktrees live under <code>~/.claude/alloyd/</code>.</p>
   </section>
 
   <section aria-labelledby="status-label">
     <h2 id="status-label">Status &amp; roadmap</h2>
-    <p>The full v1 is built and merged with 76 tests passing, and the repo is being packaged for public release.</p>
+    <p>Version 0.2.0 is public, with 157 tests passing; it adds subagent interception on top of the 0.1 router.</p>
     <ul class="rows">
-      <li><span class="main"><span class="title">Routing core with usage-aware policy and cross-vendor failover</span></span><span class="meta done">Done</span></li>
-      <li><span class="main"><span class="title">MCP dispatch server plus the <code>alloyd</code> CLI (status, dispatch, setup)</span></span><span class="meta done">Done</span></li>
-      <li><span class="main"><span class="title">Claude Code plugin and scripted Codex setup, each with an enforcement hook</span></span><span class="meta done">Done</span></li>
-      <li><span class="main"><span class="title">Benchmark-derived default bands and efforts</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Routing core with usage-aware policy, cross-vendor failover, and benchmark-derived default bands</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">MCP dispatch server, the <code>alloyd</code> CLI, the Claude Code plugin, and scripted Codex setup, each with an enforcement hook</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Claude usage refresh in every session, desktop and web app included</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Subagent interception that sends <code>grunt</code> and <code>reviewer</code> calls to Codex when it has more headroom</span></span><span class="meta done">Done</span></li>
       <li><span class="main"><span class="title">Native Windows support (platform-aware dispatch quoting)</span></span><span class="meta">Planned</span></li>
       <li><span class="main"><span class="title">Thin CLI launcher that renders the official CLIs' streamed events</span></span><span class="meta">Planned</span></li>
     </ul>
