@@ -204,7 +204,7 @@
     var word = document.querySelector('.bio .pv[data-preview="sculpty"]');
     if (!word) return;
     var note = document.createElement("a");
-    note.className = "sig-note"; note.href = word.href;
+    note.className = "sig-note"; note.href = "https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050";
     note.setAttribute("aria-label", "Verified: Sculpty is live on the App Store");
     note.textContent = "✓ live on the App Store";
     word.after(" ", note);
