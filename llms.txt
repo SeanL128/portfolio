@@ -12,7 +12,7 @@ At Plymouth Whitemarsh High School (2026) he finished every CS course the school
 
 - [alloyd](https://seanlindsay.dev/alloyd/): A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider continues to meter and enforce its own limits. TypeScript, 2026.
 - [nightcrew](https://seanlindsay.dev/nightcrew/): An autonomous overnight build agent that turns a spec into a pull request and hard-blocks every PR behind a verification gate: an independent test re-run, a tamper check, and a cross-family evidence judge. Python, 2026.
-- [Sculpty](https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050): An iOS app for tracking workouts, calories and body measurements. Built solo and published on the App Store. Swift, Cloudflare Workers, 2025–now.
+- [Sculpty](https://seanlindsay.dev/sculpty/): An iOS app for tracking workouts, calories and body measurements. Built solo and published on the App Store. Swift, Cloudflare Workers, 2025–now. App Store: https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050
 - [Blueprint Forge](https://seanlindsay.dev/blueprint-forge/): A Claude Code plugin for using the most powerful frontier models while you still have them: batch-create blueprints once, then let cheaper models build them cold months from now.
 - [shush](https://seanlindsay.dev/shush/): A Claude Code plugin that cuts model over-explanation by selecting which sentences exist, never compressing grammar.
 - [deslop](https://seanlindsay.dev/deslop/): A Claude Code plugin that removes the stock phrases, verbal tics, and behavioral reflexes of AI-generated prose while keeping the substance intact.

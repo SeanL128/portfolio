@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sculpty — an iOS fitness tracker with a one-time unlock · Sean Lindsay</title>
+<meta name="description" content="An iOS fitness tracker that logs workouts, food, water and body measurements in one app, with a one-time unlock instead of a subscription." />
+<link rel="canonical" href="https://seanlindsay.dev/sculpty/" />
+<meta property="og:title" content="Sculpty — an iOS fitness tracker with a one-time unlock" />
+<meta property="og:description" content="An iOS fitness tracker that logs workouts, food, water and body measurements in one app, with a one-time unlock instead of a subscription." />
+<meta property="og:url" content="https://seanlindsay.dev/sculpty/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sean Lindsay" />
+<meta property="og:image" content="https://seanlindsay.dev/og/sculpty.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sculpty: an iOS fitness tracker with a one-time unlock. Sean Lindsay, seanlindsay.dev/sculpty" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="color-scheme" content="dark light" />
+<script>
+  // Theme before first paint: saved choice, else dark (spec decision 4).
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" />
+<link rel="stylesheet" href="/docs.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<main>
+  <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> Sean Lindsay</a>
+  <header>
+    <h1 class="name">Sculpty</h1>
+    <p class="ident">iOS app · Swift, SwiftUI</p>
+    <p class="lede">An iOS fitness tracker that logs workouts, food, water and body measurements in one app, with a one-time unlock instead of a subscription.</p>
+    <p class="status-line">v2.0.0 · MIT · <span class="status">live on the <a href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050">App Store</a></span></p>
+  </header>
+  <section aria-labelledby="why-label">
+    <h2 id="why-label">Why it exists</h2>
+    <p>I made Sculpty because I was tired of existing fitness apps, since almost all of them have annoying paywalls and subscriptions, and the ones that don't are severely lacking in functionality. It started as a project that only I would use, then slowly grew into something that I could polish up and release for others to benefit from, and it is now live on the <a href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050">App Store</a>.</p>
+  </section>
+  <section aria-labelledby="features-label">
+    <h2 id="features-label">Features</h2>
+    <ul class="rows">
+      <li><span class="main"><span class="title">Workout templates and live logging</span><span class="desc">Build workouts from a shared exercise library, then log each set as you go, with the active workout shown as a Live Activity.</span></span><span class="meta">workouts</span></li>
+      <li><span class="main"><span class="title">Food search and barcode scanning</span><span class="desc">Look up foods through FatSecret or scan a barcode with the camera, while the API credentials stay on a Cloudflare Worker and never ship in the app.</span></span><span class="meta">food</span></li>
+      <li><span class="main"><span class="title">Water and body measurements</span><span class="desc">Log daily water and measurements like weight on the same home dashboard as your workouts and calories.</span></span><span class="meta">tracking</span></li>
+      <li><span class="main"><span class="title">Stats</span><span class="desc">Charts of your progress for workouts, calories, water and measurements.</span></span><span class="meta">tracking</span></li>
+      <li><span class="main"><span class="title">Widgets</span><span class="desc">Home Screen and Lock Screen widgets for calories and water, fed from the app through a shared App Group.</span></span><span class="meta">widgets</span></li>
+      <li><span class="main"><span class="title">iCloud backups and settings sync</span><span class="desc">Backups saved as <code>.sculptydata</code> files in iCloud Drive, settings synced across devices, and export or import of all your data.</span></span><span class="meta">iCloud</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="start-label">
+    <h2 id="start-label">Quick start</h2>
+    <p>The easiest way to use Sculpty is to install it from the <a href="https://apps.apple.com/us/app/sculpty-fitness-tracker/id6746368050">App Store</a>. To build it from source instead, you need macOS with Xcode 16 or later, an iOS 17.0+ device or simulator, and an Apple developer team that can register the App Group and iCloud container.</p>
+    <pre><code>git clone https://github.com/SeanL128/Sculpty.git
+open Sculpty/Sculpty.xcodeproj</code></pre>
+    <p>Then pick your team under Signing &amp; Capabilities and run the <code>Sculpty</code> scheme. Food search and barcode scanning call the hosted proxy at <code>api.sculpty.app</code>, so a local build needs no FatSecret account of its own.</p>
+  </section>
+  <section aria-labelledby="how-label">
+    <h2 id="how-label">How it works</h2>
+    <p>All of your data lives on the device in a SwiftData store of thirteen models, covering workouts, exercises, sets, logs, foods, measurements and water, and that store is deliberately kept local rather than synced through CloudKit. Settings are the one thing that syncs on its own, through iCloud's key-value store, so that units, goals and reminders follow you from one device to another.</p>
+    <p>Food search and barcode lookups go through a <strong>Cloudflare Worker</strong> (<code>fatsecret-worker.js</code>) rather than talking to FatSecret directly. The Worker holds the FatSecret client ID and secret as environment bindings, requests an OAuth token with the premier and barcode scopes, and exposes three routes, <code>/search</code>, <code>/food/&lt;id&gt;</code> and <code>/barcode/&lt;code&gt;</code>, which the app calls at <code>api.sculpty.app</code>. Before a food reaches the app, the Worker also adds a serving of one gram, or one millilitre for drinks, alongside FatSecret's own servings, which is what lets you log any amount without the app doing unit math on every entry. Without the unlock, the app allows 30 searches and 5 barcode scans a week, counted in the synced settings and reset weekly.</p>
+    <p>The <strong>widgets</strong> run in a separate extension that can't read the app's database, so whenever you log calories or water, the app writes the day's totals and targets into the shared App Group <code>group.app.sculpty.SculptyApp</code> and asks WidgetKit to reload, and the widgets read from there. The same extension draws the workout Live Activity.</p>
+    <p><strong>Backups</strong> are written to the app's iCloud Drive container under <code>Documents/SculptyBackups</code>, one <code>Sculpty_Backup_&lt;timestamp&gt;.sculptydata</code> file per backup, containing your workouts, logs, measurements, custom foods and settings, with the built-in exercise library left out since every install already has it. With the unlock, automatic backups run when the app goes to the background, at most once every 24 hours. The unlock itself is a single non-subscription StoreKit purchase.</p>
+  </section>
+  <section aria-labelledby="status-label">
+    <h2 id="status-label">Status &amp; roadmap</h2>
+    <p>Sculpty 2.0 is live on the App Store, and the code on GitHub matches that release.</p>
+    <ul class="rows">
+      <li><span class="main"><span class="title">v1.0 released on the App Store (July 2025)</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Food search and barcode scanning through a FatSecret proxy</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Home Screen widgets and a workout Live Activity</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">iCloud backups and settings sync</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">v2.0 with water tracking and unstructured workouts (July 2026)</span></span><span class="meta done">Done</span></li>
+    </ul>
+  </section>
+  <footer>
+    <span>Built by Sean Lindsay · <a href="/">seanlindsay.dev</a> · <a href="https://github.com/SeanL128/Sculpty">Repo</a> · MIT</span>
+    <button type="button" id="theme" class="theme">Light mode</button>
+  </footer>
+</main>
+<script src="/theme.js" defer></script>
+</body>
+</html>
