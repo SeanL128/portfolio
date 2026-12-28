@@ -35,7 +35,7 @@
     <h1 class="name">Alloy'd</h1>
     <p class="ident">cross-subscription AI workload router · TypeScript on Node</p>
     <p class="lede">A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider continues to meter and enforce its own limits.</p>
-    <p class="status-line">v0.3.4 · MIT · <span class="status">public, in active development</span></p>
+    <p class="status-line">v0.3.5 · MIT · <span class="status">public, in active development</span></p>
   </header>
 
   <section aria-labelledby="why-label">
@@ -110,7 +110,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>bands</code></span>
-          <span class="desc">Cross-vendor equivalence tiers (frontier, value, cheap) used to substitute an equal-caliber model when failing over between vendors.</span>
+          <span class="desc">Cross-vendor equivalence tiers (frontier, value, light, cheap) used to substitute an equal-caliber model when failing over between vendors.</span>
         </span>
         <span class="meta">array</span>
       </li>
@@ -157,7 +157,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
 
   <section aria-labelledby="status-label">
     <h2 id="status-label">Status &amp; roadmap</h2>
-    <p>Version 0.3.4 is public, with 191 tests passing. The 0.3 releases added the <code>verify</code> check on dispatches, and most of the work since then has gone into making cancelled, crashed and failed jobs behave predictably.</p>
+    <p>Version 0.3.5 is public, with 191 tests passing. The 0.3 releases added the <code>verify</code> check on dispatches, and most of the work since then has gone into making cancelled, crashed and failed jobs behave predictably.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">Routing core with usage-aware policy, cross-vendor failover, and benchmark-derived default bands</span></span><span class="meta done">Done</span></li>
       <li><span class="main"><span class="title">MCP dispatch server, the <code>alloyd</code> CLI, the Claude Code plugin, and scripted Codex setup, each with an enforcement hook</span></span><span class="meta done">Done</span></li>
