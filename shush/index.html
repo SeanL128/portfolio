@@ -35,7 +35,7 @@
     <h1 class="name">shush</h1>
     <p class="ident">Claude Code plugin · skill + session-start hook</p>
     <p class="lede">Turns down a model's verbosity without losing substance. It cuts which sentences exist, never the grammar they are written in, so responses get shorter while warnings, tradeoffs, and failing output always survive.</p>
-    <p class="status-line">v0.1.0 · MIT · <span class="status">released, installable from the public marketplace</span></p>
+    <p class="status-line">v0.1.3 · MIT · <span class="status">released, installable from the public marketplace</span></p>
   </header>
 
   <section aria-labelledby="why-label">
@@ -75,17 +75,21 @@
 
   <section aria-labelledby="how-label">
     <h2 id="how-label">How it works</h2>
-    <p>There are two pieces. A <strong>skill</strong> carries the full ruleset, covering what to delete on sight (preamble, tool-call narration, unrequested explanation, and option tours) alongside a hard quality floor of things that are never cut, which includes destructive-action warnings, failing test output, the key tradeoff at a decision point, and anything explicitly asked for. A <strong>SessionStart hook</strong> then injects a distilled version of that ruleset into every session's context, and that is what makes it reliably always on, as description-based skill matching alone fires inconsistently.</p>
+    <p>There are two pieces. A <strong>skill</strong> carries the full ruleset, covering what to delete on sight (preamble, tool-call narration, unrequested explanation, and option tours) alongside a hard quality floor of things that are never cut, which includes destructive-action warnings, failing test output, the key tradeoff at a decision point, one sentence of empathy when you're venting, and anything explicitly asked for.</p>
+    <p>The sentences that survive also follow a set of mechanics, adapted from ASD-STE100 Simplified Technical English and Orwell's writing rules. They ask for about 20 words per sentence, active voice, one instruction at a time, short plain words, and technical terms only when they earn their place.</p>
+    <p>A <strong>SessionStart hook</strong> then injects a distilled version of that ruleset into every session's context, and that is what makes it reliably always on, as description-based skill matching alone fires inconsistently.</p>
   </section>
 
   <section aria-labelledby="status-label">
     <h2 id="status-label">Status &amp; roadmap</h2>
-    <p>Shush is released and installable from the public marketplace. Ongoing work is tuning the quality floor against real sessions.</p>
+    <p>Shush is released and installable from the public marketplace. Ongoing work is tuning it against real long-running sessions.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">Selection-over-compression skill with intensity levels</span></span><span class="meta done">Done</span></li>
       <li><span class="main"><span class="title">Always-on SessionStart hook</span></span><span class="meta done">Done</span></li>
       <li><span class="main"><span class="title">Plugin packaging and public marketplace install</span></span><span class="meta done">Done</span></li>
-      <li><span class="main"><span class="title">Tuning the quality floor against real sessions</span></span><span class="meta">Planned</span></li>
+      <li><span class="main"><span class="title">Tuning the quality floor against stress probes (destructive actions, requested depth, frustrated users)</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">STE- and Orwell-derived sentence mechanics</span></span><span class="meta done">Done</span></li>
+      <li><span class="main"><span class="title">Tuning against real long-running sessions</span></span><span class="meta">Planned</span></li>
     </ul>
   </section>
 

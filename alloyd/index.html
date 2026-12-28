@@ -35,7 +35,7 @@
     <h1 class="name">Alloy'd</h1>
     <p class="ident">cross-subscription AI workload router · TypeScript on Node</p>
     <p class="lede">A local router that spreads one coding workload across your own Claude and ChatGPT subscriptions, while each provider continues to meter and enforce its own limits.</p>
-    <p class="status-line">v0.2.0 · MIT · <span class="status">public, in active development</span></p>
+    <p class="status-line">v0.3.4 · MIT · <span class="status">public, in active development</span></p>
   </header>
 
   <section aria-labelledby="why-label">
@@ -65,7 +65,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>alloyd dispatch &lt;role&gt; --brief &lt;path.json&gt;</code></span>
-          <span class="desc">Routes one work unit: resolves the role against config and live usage, then runs the vendor command. --cwd runs it in another directory, and --dry-run prints the route without executing.</span>
+          <span class="desc">Routes one work unit: resolves the role against config and live usage, then runs the vendor command. A brief can carry a <code>verify</code> shell command, which alloyd runs itself. --cwd runs the dispatch in another directory, and --dry-run prints the route without executing.</span>
         </span>
       </li>
       <li>
@@ -117,7 +117,7 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
       <li>
         <span class="main">
           <span class="title"><code>dispatch</code></span>
-          <span class="desc">Command templates per vendor, with required {model}, {effort}, and {prompt} placeholders.</span>
+          <span class="desc">Command templates per vendor, with required {model} and {effort} placeholders. The prompt goes in on stdin.</span>
         </span>
         <span class="meta">object</span>
       </li>
@@ -148,14 +148,16 @@ alloyd         <span class="c"># which CLI should drive this session?</span></co
   <section aria-labelledby="how-label">
     <h2 id="how-label">How it works</h2>
     <p>The routing core is a pure, deterministic primitive: given a work unit labeled with a role, it resolves the role to a vendor, model, effort, and dispatch command against the user's config and live usage, then executes it. An optional suggester can classify raw task text into a role first, but it never makes the routing decision.</p>
-    <p>Live usage comes from first-party data on both sides. The plugin writes Claude Code's rate-limit readings to a plain file from every session, the desktop and web apps included, and the router parses Codex's local session logs for their rate-limit records. A reading counts until its window resets, since usage only rises within a window; once it resets, missing Codex data triggers a no-op probe, while missing Claude data degrades to static role-split routing. Either CLI can drive, and either can route work to the other.</p>
-    <p>In Claude Code, a hook on the Agent tool watches for <code>grunt</code> and <code>reviewer</code> subagent calls. When Codex has more headroom and every check passes (a <code>Verify:</code> line on a grunt brief, the Codex job cap, a working Codex CLI), the call returns at once and a detached runner does the work on Codex, re-runs the Verify command itself, and writes a plain-text report. A watcher delivers each finished job as a notice built only from alloyd's own strings, so no Codex-written text lands in your turn. A Codex failure that left no edits is re-run on Claude; one that left edits is reported with its diff and never re-run. Any check that fails lets the call run on Claude as usual.</p>
+    <p>Live usage comes from first-party data on both sides. The plugin writes Claude Code's rate-limit readings to a plain file from every session, the desktop and web apps included, and the router parses Codex's local session logs for their rate-limit records. A reading counts until its window resets, since usage only rises within a window. A Codex window past its reset reads as 0%, so alloyd only sends Codex a no-op probe when it has no reading at all, while missing Claude data degrades to static role-split routing. Either CLI can drive, and either can route work to the other.</p>
+    <p>In Claude Code, a hook on the Agent tool watches for <code>grunt</code> and <code>reviewer</code> subagent calls. When Codex has more headroom and every check passes (a <code>Verify:</code> line on a grunt brief, the Codex job cap, a working Codex CLI), the call returns at once and a detached runner does the work on Codex, re-runs the Verify command itself, and writes a plain-text report. A watcher delivers each finished job as a notice built only from alloyd's own strings, so no Codex-written text lands in your turn. Any check that fails lets the call run on Claude as usual.</p>
+    <p>A failed <code>reviewer</code> job is re-run on Claude, since the read-only sandbox already rules out edits. A failed <code>grunt</code> job is re-run only when Codex changed no files and ran no shell commands, because a shell command can leave edits that alloyd can't see. A failure that left edits is reported with its diff and never re-run, and the same goes for any job you cancelled. If Claude's own usage is unknown or at <code>holdPercent</code>, the failure is reported instead of re-run.</p>
+    <p>Explicit dispatches get the same kind of check. When a brief carries <code>verify</code>, alloyd runs that command after the work for roles that write and before it for read-only roles, then opens the result with the exit code and a diff summary. A writing dispatch that had no <code>verify</code> is marked UNVERIFIED.</p>
     <p><code>alloyd setup</code> modifies files outside the repo: the statusline entry in <code>~/.claude/settings.json</code>, the ambient rule in <code>~/.claude/CLAUDE.md</code>, and on the Codex side <code>~/.codex/AGENTS.md</code>, the MCP registration in <code>~/.codex/config.toml</code>, the enforcement hook in <code>~/.codex/hooks.json</code>, and the config-setup skill. Each file is backed up beside itself as <code>&lt;file&gt;.bak.&lt;timestamp&gt;</code> each time it changes, and re-running replaces alloyd's own blocks rather than duplicating them. Job records, reports, logs and worktrees live under <code>~/.claude/alloyd/</code>.</p>
   </section>
 
   <section aria-labelledby="status-label">
     <h2 id="status-label">Status &amp; roadmap</h2>
-    <p>Version 0.2.0 is public, with 157 tests passing; it adds subagent interception on top of the 0.1 router.</p>
+    <p>Version 0.3.4 is public, with 191 tests passing. The 0.3 releases added the <code>verify</code> check on dispatches, and most of the work since then has gone into making cancelled, crashed and failed jobs behave predictably.</p>
     <ul class="rows">
       <li><span class="main"><span class="title">Routing core with usage-aware policy, cross-vendor failover, and benchmark-derived default bands</span></span><span class="meta done">Done</span></li>
       <li><span class="main"><span class="title">MCP dispatch server, the <code>alloyd</code> CLI, the Claude Code plugin, and scripted Codex setup, each with an enforcement hook</span></span><span class="meta done">Done</span></li>
